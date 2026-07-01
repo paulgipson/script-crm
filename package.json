@@ -1,0 +1,12 @@
+{
+  "name": "script-crm",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "serve -l 3456",
+    "dev": "serve -l 3456"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

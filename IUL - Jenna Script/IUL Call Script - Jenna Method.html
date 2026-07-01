@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IUL Call Script — Paul Gipson (Jenna Method)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap');
+
+  :root {
+    --ink:     #0B0B0C;
+    --ink-2:   #3A3A38;
+    --ink-3:   #7A7A76;
+    --rule:    #D8D4CC;
+    --bg:      #F7F5F0;
+    --paul:    #0B0B0C;
+    --hi:      #F2B705;
+    --hi-soft: rgba(242,183,5,.18);
+    --client:  #1A4D8F;
+    --note:    #2D6E44;
+    --warn:    #B23A2A;
+    --pivot:   #6B3A8F;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg);
+    font-family: 'Archivo', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+
+  .doc { max-width: 8.5in; margin: 0 auto; background: #fff;
+    padding: 52px clamp(20px, 5vw, 0.85in) 96px;
+    box-shadow: 0 2px 40px rgba(0,0,0,.08); }
+  .doc-frame { width: 100%; border-collapse: collapse; }
+  .doc-frame td { padding: 0; }
+  .hdr-space, .ftr-space { display: none; }
+
+  /* ── Header ── */
+  .dh { display: flex; align-items: flex-start; justify-content: space-between;
+    padding-bottom: 24px; border-bottom: 3px solid var(--ink); margin-bottom: 28px; }
+  .dh h1 { font-weight: 900; font-size: 28px; letter-spacing: -.02em; margin: 0; }
+  .dh .sub { margin: 5px 0 0; font-size: 13px; color: var(--ink-3); font-weight: 600;
+    letter-spacing: .07em; text-transform: uppercase; }
+  .dh .brand { text-align: right; }
+  .dh .brand .n { font-weight: 800; font-size: 16px; display: flex; align-items: center;
+    gap: 7px; justify-content: flex-end; }
+  .dh .brand .n i { width: 7px; height: 7px; background: var(--hi);
+    display: inline-block; transform: rotate(45deg); }
+  .dh .brand .u { font-size: 13px; color: var(--ink-3); margin-top: 3px; }
+
+  /* ── Legend ── */
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 28px;
+    padding: 13px 17px; background: var(--bg); border-left: 4px solid var(--hi); }
+  .legend .it { display: flex; align-items: center; gap: 7px;
+    font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--ink-2); }
+  .legend .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── Intake ── */
+  .intake { border: 2px solid var(--ink); margin-bottom: 36px; }
+  .ihead { background: var(--ink); color: #fff; padding: 11px 20px;
+    font-weight: 700; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+  .ibody { padding: 20px 20px; }
+  .igrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 24px; }
+  .igrid .f { display: flex; flex-direction: column; gap: 5px; }
+  .igrid .f label { font-size: 10px; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--ink-3); }
+  .igrid .f input { border: 0; border-bottom: 1.5px solid var(--ink);
+    font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 600;
+    color: var(--client); background: transparent; padding: 5px 0; outline: none; width: 100%; }
+
+  /* ── Call notes (intake) ── */
+  .call-notes { margin-top: 22px; padding-top: 20px; border-top: 1.5px solid var(--rule); }
+  .call-notes.disabled { opacity: .55; pointer-events: none; }
+  .cn-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .cn-head .cn-title { font-size: 10px; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--ink-3); }
+  .cn-head .cn-hint { font-size: 12px; color: var(--ink-3); font-weight: 500; font-style: italic; }
+  .cn-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .cn-quick button { background: var(--bg); border: 1.5px solid var(--rule); color: var(--ink);
+    padding: 6px 12px; font-family: 'Archivo', sans-serif; font-size: 12px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; }
+  .cn-quick button:hover { border-color: var(--ink); background: var(--hi-soft); }
+  .cn-compose { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; margin-bottom: 14px; }
+  .cn-compose textarea { border: 1.5px solid var(--rule); padding: 10px 12px; min-height: 54px;
+    font-family: 'Archivo', sans-serif; font-size: 14px; color: var(--client); font-weight: 500;
+    background: #fff; outline: none; resize: vertical; width: 100%; }
+  .cn-compose textarea:focus { border-color: var(--ink); }
+  .cn-add { background: var(--ink); color: #fff; border: 0; padding: 10px 16px;
+    font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 12px; cursor: pointer;
+    white-space: nowrap; height: fit-content; }
+  .cn-add:hover { background: #333; }
+  .cn-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .cn-list li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: start;
+    background: var(--bg); border-left: 3px solid var(--client); padding: 10px 12px; font-size: 13px; }
+  .cn-list .cn-when { font-size: 11px; color: var(--ink-3); font-weight: 600; white-space: nowrap; }
+  .cn-list .cn-text { color: var(--ink); font-weight: 500; line-height: 1.45; }
+  .cn-list .cn-del { background: transparent; border: 0; color: var(--ink-3); cursor: pointer;
+    font-size: 16px; line-height: 1; padding: 0 2px; }
+  .cn-list .cn-del:hover { color: var(--warn); }
+  .cn-empty { font-size: 13px; color: var(--ink-3); font-style: italic; margin: 0; }
+
+  /* ── Section ── */
+  .sec { margin: 40px 0 0; }
+  .sec-hd { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  .sec-hd .sn { font-weight: 900; font-size: 12px; letter-spacing: .2em;
+    text-transform: uppercase; color: #fff; background: var(--ink); padding: 4px 10px; }
+  .sec-hd h2 { font-weight: 800; font-size: 16px; letter-spacing: .08em;
+    text-transform: uppercase; margin: 0; color: var(--ink); }
+  .sec-hd .gl { font-size: 12px; color: var(--ink-3); font-weight: 500;
+    font-style: italic; margin-left: auto; }
+  hr.sr { border: 0; border-top: 2px solid var(--ink); margin: 0 0 20px; }
+
+  /* ── Script line ── */
+  .pl { margin: 0 0 13px; display: grid; grid-template-columns: 68px 1fr; gap: 12px; align-items: start; }
+  .pl .lb { font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+    color: #fff; padding: 3px 0; text-align: center; white-space: nowrap; margin-top: 2px; }
+  .pl .tx { font-size: 15px; line-height: 1.65; color: var(--ink); font-weight: 400; }
+  .pl .tx em { font-family: 'Newsreader', serif; font-style: italic; font-size: 16px; }
+  .pl .tx strong { font-weight: 700; }
+  .pl .tx .blank { display: inline-block; min-width: 120px; border-bottom: 1.5px solid var(--client);
+    color: var(--client); font-weight: 600; vertical-align: bottom; }
+
+  /* label colors */
+  .lb-paul  { background: var(--paul); }
+  .lb-nepq  { background: var(--hi); color: var(--ink) !important; }
+  .lb-client{ background: var(--client); }
+  .lb-note  { background: var(--note); }
+  .lb-warn  { background: var(--warn); }
+  .lb-pivot { background: var(--pivot); }
+
+  /* NEPQ bold */
+  .pl.nepq .tx { font-weight: 700; font-size: 16px; }
+
+  /* ── Editable answer line ── */
+  .ans { margin: 0 0 16px; display: grid; grid-template-columns: 68px 1fr; gap: 12px; align-items: start; }
+  .ans .lb { font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+    color: #fff; background: var(--client); padding: 3px 0; text-align: center; margin-top: 2px; }
+  .ans input, .ans textarea { border: 0; border-bottom: 1.5px solid var(--rule); width: 100%;
+    font-family: 'Archivo', sans-serif; font-size: 15px; color: var(--client); font-weight: 500;
+    background: transparent; padding: 4px 0; outline: none; }
+  .ans textarea { resize: none; height: 54px; }
+  .ans .chk { margin: 0; }
+  .ans .chk li { color: var(--client); font-weight: 500; }
+  .ans .chk li.other { align-items: center; }
+  .ans .chk li.other input[type=text] { flex: 1; border: 0; border-bottom: 1.5px solid var(--rule);
+    font-family: 'Archivo', sans-serif; font-size: 15px; color: var(--client); font-weight: 500;
+    background: transparent; padding: 2px 0; outline: none; min-width: 120px; }
+
+  /* ── Capture grid ── */
+  .cap { background: var(--bg); border-left: 3px solid var(--hi); padding: 15px 18px;
+    margin: 8px 0 18px; }
+  .cap .cl { font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 12px; }
+  .cgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px 22px; }
+  .cgrid .cf { display: flex; flex-direction: column; gap: 4px; }
+  .cgrid .cf label { font-size: 10px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--ink-3); }
+  .cgrid .cf input { border: 0; border-bottom: 1.5px solid var(--ink);
+    font-family: 'Archivo', sans-serif; font-size: 14px; color: var(--client);
+    font-weight: 600; background: transparent; padding: 4px 0; outline: none; }
+
+  /* ── Power phrase ── */
+  .power { border: 3px solid var(--ink); background: var(--ink); padding: 18px 24px;
+    margin: 8px 0 18px; }
+  .power p { font-family: 'Newsreader', serif; font-style: italic; font-size: 24px;
+    line-height: 1.2; color: #fff; margin: 0; }
+  .power p em { color: var(--hi); font-weight: 500; }
+  .power .tag { font-family: 'Archivo', sans-serif; font-style: normal; font-size: 11px;
+    font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--hi);
+    display: block; margin-bottom: 8px; }
+
+  /* ── Checklist ── */
+  .chk { list-style: none; padding: 0; margin: 8px 0 16px;
+    display: flex; flex-direction: column; gap: 8px; }
+  .chk li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px;
+    color: var(--ink); line-height: 1.5; font-weight: 400; }
+  .chk li input[type=checkbox] { width: 16px; height: 16px; margin-top: 2px;
+    accent-color: var(--ink); flex-shrink: 0; cursor: pointer; }
+  .chk li.ko { color: var(--warn); font-weight: 600; }
+  .chk li.ko input { accent-color: var(--warn); }
+  .chk li.maybe { color: #8F6A1A; font-weight: 500; }
+
+  /* ── Knockout box ── */
+  .ko-box { border: 2px solid var(--warn); margin: 10px 0 18px; }
+  .ko-box .kh { background: var(--warn); color: #fff; padding: 10px 16px;
+    font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .ko-box .kb { padding: 14px 16px; }
+
+  /* ── Pivot box ── */
+  .pivot-box { border: 2px solid var(--pivot); margin: 10px 0 18px; }
+  .pivot-box .ph { background: var(--pivot); color: #fff; padding: 10px 16px;
+    font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .pivot-box .pb { padding: 14px 16px; }
+
+  /* ── Benefit cards ── */
+  .ben { display: grid; grid-template-columns: auto 1fr; border: 2px solid var(--ink);
+    margin: 0 0 10px; }
+  .ben .bn { background: var(--hi); padding: 14px 16px; font-weight: 900; font-size: 22px;
+    letter-spacing: -.02em; color: var(--ink); display: flex; align-items: center;
+    justify-content: center; min-width: 52px; }
+  .ben .bd { padding: 12px 18px; border-left: 2px solid var(--ink); }
+  .ben .bd h4 { margin: 0 0 4px; font-weight: 800; font-size: 15px; color: var(--ink); }
+  .ben .bd p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+  .ben .bd .kw { color: var(--ink); font-weight: 700; }
+
+  /* ── Illustration table ── */
+  .illus { width: 100%; border-collapse: collapse; margin: 8px 0 16px; }
+  .illus th { background: var(--ink); color: #fff; padding: 9px 14px;
+    font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    text-align: left; }
+  .illus td { padding: 9px 14px; border-bottom: 1px solid var(--rule);
+    font-size: 14px; color: var(--ink); font-weight: 500; }
+  .illus td input { border: 0; border-bottom: 1.5px solid var(--rule); width: 100%;
+    font-family: 'Archivo', sans-serif; font-size: 14px; color: var(--client);
+    font-weight: 600; background: transparent; padding: 2px 0; outline: none; }
+  .illus tr.hl td { background: var(--hi); }
+  .illus tr.hl td input { border-bottom-color: rgba(0,0,0,.2); }
+
+  /* ── Objection ── */
+  .obj { border: 2px solid var(--rule); margin: 0 0 12px; }
+  .obj .oh { background: var(--rule); padding: 9px 14px; font-weight: 700;
+    font-size: 13px; color: var(--ink-2); }
+  .obj .ob { padding: 12px 14px; }
+  .obj .ob .pl { margin-bottom: 0; }
+
+  /* ── Market example box ── */
+  .mkt { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink);
+    margin: 8px 0 16px; }
+  .mkt .side { padding: 16px 20px; }
+  .mkt .side + .side { border-left: 2px solid var(--ink); }
+  .mkt .side.good { background: var(--hi); }
+  .mkt .side h4 { font-weight: 900; font-size: 14px; letter-spacing: .1em;
+    text-transform: uppercase; margin: 0 0 8px; color: var(--ink-3); }
+  .mkt .side.good h4 { color: #3A2A00; }
+  .mkt .side p { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin: 0;
+    font-weight: 400; }
+  .mkt .side.good p { color: #2A1E00; font-weight: 500; }
+  .mkt .side .big { font-weight: 900; font-size: 26px; letter-spacing: -.02em;
+    color: var(--ink); margin: 6px 0 4px; }
+  .mkt .side.good .big { color: #1A1400; }
+
+  /* ── CSV Import Bar (top, minimal) ── */
+  .csv-bar { background: #fff; border-bottom: 2px solid var(--ink);
+    padding: 10px clamp(20px,5vw,0.85in); display: flex;
+    align-items: center; gap: 12px; position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+  .csv-bar .cb-label { font-weight: 800; font-size: 13px; letter-spacing: .06em;
+    color: var(--ink); white-space: nowrap; display: flex; align-items: center; gap: 7px; }
+  .csv-bar .cb-label i { width: 7px; height: 7px; background: var(--hi);
+    display: inline-block; transform: rotate(45deg); flex-shrink: 0; }
+  .csv-upload-btn { background: var(--ink); color: #fff; border: 0;
+    padding: 8px 16px; font-family: 'Archivo', sans-serif; font-weight: 700;
+    font-size: 12px; letter-spacing: .04em; cursor: pointer; white-space: nowrap; }
+  .csv-upload-btn:hover { background: #333; }
+  .csv-upload-btn input[type=file] { display: none; }
+  .csv-status { font-size: 12px; font-weight: 500; color: var(--ink-3);
+    flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .csv-clear { background: transparent; border: 1.5px solid var(--rule);
+    color: var(--ink-2); padding: 6px 12px; font-family: 'Archivo', sans-serif;
+    font-size: 12px; font-weight: 600; cursor: pointer; display: none; white-space: nowrap; }
+  .csv-clear:hover { border-color: var(--ink); color: var(--ink); }
+  .leads-toggle { background: transparent; border: 1.5px solid var(--ink);
+    color: var(--ink); padding: 6px 12px; font-family: 'Archivo', sans-serif;
+    font-size: 12px; font-weight: 700; cursor: pointer; display: none; white-space: nowrap; }
+  .leads-toggle:hover { background: var(--bg); }
+  .leads-wrap.leads-hidden .lead-panel { display: none !important; }
+
+  /* ── Bottom Action Bar ── */
+  .bottom-actions { background: var(--ink); margin-top: 56px;
+    padding: 40px clamp(20px,5vw,0.85in); display: flex;
+    align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .ba-left { display: flex; flex-direction: column; gap: 5px; }
+  .ba-left .bal-title { font-weight: 900; font-size: 22px; color: #fff;
+    letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+  .ba-left .bal-title i { width: 8px; height: 8px; background: var(--hi);
+    display: inline-block; transform: rotate(45deg); flex-shrink: 0; }
+  .ba-left .bal-sub { font-size: 12px; color: rgba(255,255,255,.45);
+    font-weight: 500; letter-spacing: .04em; margin-top: 2px; }
+  .ba-btns { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .ba-btn { display: inline-flex; align-items: center; gap: 9px; padding: 15px 30px;
+    font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 14px;
+    letter-spacing: .02em; cursor: pointer; border: 0; white-space: nowrap;
+    transition: opacity .15s, transform .1s; }
+  .ba-btn:hover { opacity: .88; transform: translateY(-1px); }
+  .ba-btn:active { transform: translateY(0); }
+  .ba-btn.save { background: var(--hi); color: var(--ink); }
+  .ba-btn.print { background: transparent; color: #fff;
+    border: 2px solid rgba(255,255,255,.3); }
+  .ba-btn.print:hover { border-color: rgba(255,255,255,.8); }
+
+  /* ── Lead Selector Panel ── */
+  .lead-panel { display: none; background: #fff; border-bottom: 3px solid var(--ink);
+    box-shadow: 0 4px 20px rgba(0,0,0,.12); position: sticky; top: 53px; z-index: 99;
+    max-height: 260px; overflow-y: auto; }
+  .lead-panel.open { display: block; }
+  .lp-head { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr 72px 88px;
+    gap: 0; background: var(--bg); border-bottom: 1px solid var(--rule); }
+  .lp-head span { padding: 8px 14px; font-size: 10px; font-weight: 800;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+  .lead-row { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr 72px 88px;
+    gap: 0; border-bottom: 1px solid var(--rule); cursor: pointer;
+    transition: background .12s; align-items: center; }
+  .lead-row:hover { background: var(--hi-soft); }
+  .lead-row.active { background: var(--hi); }
+  .lead-row td, .lead-row .lc { padding: 10px 14px; font-size: 13px;
+    font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; }
+  .lead-row .lc.name { font-weight: 700; }
+  .lead-row .lc.age, .lead-row .lc.state { color: var(--ink-2); }
+  .lead-row .lc.goal { color: var(--client); font-size: 12px; }
+  .lead-row .lbtn { padding: 8px 14px; }
+  .load-btn { background: var(--ink); color: #fff; border: 0; padding: 6px 14px;
+    font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 11px;
+    letter-spacing: .06em; cursor: pointer; white-space: nowrap; }
+  .load-btn:hover { background: #333; }
+  .lead-row.active .load-btn { background: #3A2A00; }
+  .call-track { display: flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 8px 6px; }
+  .call-count { font-weight: 800; font-size: 13px; min-width: 16px; text-align: center; }
+  .call-count.zero { color: var(--ink-3); }
+  .call-count.has-calls { color: var(--client); }
+  .call-btn { width: 26px; height: 26px; border: 1.5px solid var(--rule); background: #fff;
+    font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 15px; line-height: 1;
+    cursor: pointer; padding: 0; color: var(--ink); flex-shrink: 0; }
+  .call-btn:hover { background: var(--hi-soft); border-color: var(--ink); }
+  .call-btn.sub { font-size: 17px; }
+  .lead-row.called .lc.name::after { content: ''; display: inline-block; width: 6px; height: 6px;
+    background: var(--client); border-radius: 50%; margin-left: 6px; vertical-align: middle; }
+  .lead-row.has-notes .lc.name::before { content: '✎'; font-size: 11px; color: var(--client);
+    margin-right: 5px; font-weight: 800; }
+
+  /* ── Field flash on fill ── */
+  @keyframes flashFill {
+    0%   { background: rgba(242,183,5,.45); }
+    100% { background: transparent; }
+  }
+  .filled { animation: flashFill .8s ease-out forwards; }
+
+  /* ── Column mapper modal ── */
+  .mapper-overlay { display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.6); z-index: 200; align-items: center; justify-content: center; }
+  .mapper-overlay.open { display: flex; }
+  .mapper { background: #fff; width: 560px; max-width: 96vw; max-height: 90vh;
+    overflow-y: auto; box-shadow: 0 8px 48px rgba(0,0,0,.3); }
+  .mapper-head { background: var(--ink); color: #fff; padding: 16px 24px;
+    display: flex; justify-content: space-between; align-items: center; }
+  .mapper-head h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+  .mapper-head button { background: transparent; border: 1px solid rgba(255,255,255,.4);
+    color: #fff; padding: 6px 12px; cursor: pointer; font-family: 'Archivo', sans-serif;
+    font-weight: 600; font-size: 12px; }
+  .mapper-body { padding: 24px; }
+  .mapper-body p { margin: 0 0 18px; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+  .map-row { display: grid; grid-template-columns: 140px 1fr; gap: 12px;
+    align-items: center; margin-bottom: 12px; }
+  .map-row label { font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--ink-2); }
+  .map-row select { border: 1.5px solid var(--rule); padding: 8px 10px;
+    font-family: 'Archivo', sans-serif; font-size: 13px; color: var(--ink);
+    background: #fff; outline: none; width: 100%; }
+  .map-row select:focus { border-color: var(--ink); }
+  .mapper-foot { padding: 16px 24px; border-top: 1px solid var(--rule);
+    display: flex; gap: 12px; justify-content: flex-end; }
+  .mapper-foot button { padding: 10px 22px; font-family: 'Archivo', sans-serif;
+    font-weight: 700; font-size: 13px; cursor: pointer; border: 2px solid var(--ink); }
+  .mapper-foot .confirm { background: var(--ink); color: #fff; }
+  .mapper-foot .confirm:hover { background: #333; }
+  .mapper-foot .cancel { background: #fff; color: var(--ink); }
+  .mapper-foot .cancel:hover { background: var(--bg); }
+
+  /* ── Print button ── */
+  .pbtn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink);
+    color: #fff; border: 0; padding: 13px 24px; cursor: pointer; font-family: 'Archivo', sans-serif;
+    font-weight: 700; font-size: 14px; letter-spacing: .04em; }
+  .pbtn:hover { background: #2A2A2A; }
+  .screen-only {}
+  @media print { .csv-bar, .lead-panel, .mapper-overlay { display: none !important; } }
+
+  /* divider */
+  .div { border: 0; border-top: 1px solid var(--rule); margin: 18px 0; }
+
+  @page { size: letter; margin: 0; }
+  @media print {
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { margin: 0; padding: 0; background: #fff; }
+    .doc { max-width: none !important; margin: 0 !important;
+      padding: 0 0.7in !important; box-shadow: none !important; }
+    .hdr-space, .ftr-space { display: table-cell; height: 0.6in; }
+    .screen-only { display: none !important; }
+    .sec, .ben, .ko-box, .pivot-box, .cap, .mkt, .obj { break-inside: avoid; }
+    h2, h4 { break-after: avoid; }
+    p, li { orphans: 3; widows: 3; }
+  }
+</style>
+</head>
+<body>
+<main class="doc">
+
+  <!-- Leads area -->
+  <div class="leads-wrap screen-only" id="leadsWrap">
+  <div class="csv-bar">
+    <span class="cb-label"><i></i>LEADS</span>
+    <label class="csv-upload-btn">&#11014; Import CSV
+      <input type="file" accept=".csv,text/csv" id="csvInput">
+    </label>
+    <span class="csv-status" id="csvStatus">No leads loaded — import a CSV to pre-fill client info</span>
+    <button class="leads-toggle" id="leadsToggle" type="button" onclick="toggleLeadsView()" aria-expanded="true">Hide Leads</button>
+    <button class="csv-clear" id="csvClear" onclick="clearLeads()">✕ Clear</button>
+  </div>
+
+  <!-- Lead selector panel -->
+  <div class="lead-panel" id="leadPanel">
+    <div class="lp-head">
+      <span>Name</span><span>Phone</span><span>Age</span><span>State</span><span>DOB</span><span>Calls</span><span></span>
+    </div>
+    <div id="leadList"></div>
+  </div>
+  </div>
+
+  <!-- Column mapper modal -->
+  <div class="mapper-overlay" id="mapperOverlay">
+    <div class="mapper">
+      <div class="mapper-head">
+        <h3>Map Your CSV Columns</h3>
+        <button onclick="closeMapper()">✕ Cancel</button>
+      </div>
+      <div class="mapper-body">
+        <p>Your CSV headers didn't all auto-match. Choose which column goes to each field — or leave blank to skip.</p>
+        <div id="mapRows"></div>
+      </div>
+      <div class="mapper-foot">
+        <button class="cancel" onclick="closeMapper()">Cancel</button>
+        <button class="confirm" onclick="confirmMapping()">Load Leads →</button>
+      </div>
+    </div>
+  </div>
+
+  <table class="doc-frame" role="presentation">
+    <thead><tr><td class="hdr-space"></td></tr></thead>
+    <tbody><tr><td>
+
+      <!-- HEADER -->
+      <div class="dh">
+        <div>
+          <h1>IUL Strategy Call — Cheat Sheet</h1>
+          <p class="sub">Paul Gipson · Jenna Method · NPN #21670586</p>
+        </div>
+        <div class="brand">
+          <div class="n"><i></i>PAUL GIPSON</div>
+          <div class="u">PaulGipson.com</div>
+        </div>
+      </div>
+
+      <!-- LEGEND -->
+      <div class="legend">
+        <div class="it"><span class="dot" style="background:var(--paul)"></span>Say this (script)</div>
+        <div class="it"><span class="dot" style="background:var(--hi)"></span>NEPQ — pause &amp; listen</div>
+        <div class="it"><span class="dot" style="background:var(--client)"></span>Write client's answer</div>
+        <div class="it"><span class="dot" style="background:var(--note)"></span>Coach note</div>
+        <div class="it"><span class="dot" style="background:var(--warn)"></span>Knockout / warning</div>
+        <div class="it"><span class="dot" style="background:var(--pivot)"></span>Whole life pivot</div>
+      </div>
+
+      <!-- INTAKE -->
+      <div class="intake">
+        <div class="ihead">Client Intake — Fill Before the Call</div>
+        <div class="ibody">
+          <div class="igrid">
+            <div class="f"><label>First Name</label><input id="intake-fname"></div>
+            <div class="f"><label>Last Name</label><input id="intake-lname"></div>
+            <div class="f"><label>Age</label><input id="intake-age" placeholder="e.g. 42"></div>
+            <div class="f"><label>Date of Birth</label><input id="intake-dob" placeholder="e.g. 09/27/1982"></div>
+            <div class="f"><label>State</label><input id="intake-state"></div>
+            <div class="f"><label>Occupation</label><input id="intake-occ"></div>
+            <div class="f"><label>Phone</label><input id="intake-contact"></div>
+            <div class="f"><label>Lead Source</label><input id="intake-source"></div>
+            <div class="f"><label>Their Stated Goal</label><input id="intake-goal" placeholder="tax-free retirement / cash / protection…"></div>
+          </div>
+
+          <div class="call-notes disabled" id="callNotesPanel">
+            <div class="cn-head">
+              <span class="cn-title">Call Notes</span>
+              <span class="cn-hint" id="callNotesHint">Load a lead to log notes</span>
+            </div>
+            <div class="cn-quick">
+              <button type="button" onclick="addQuickNote('Left voicemail')">Left voicemail</button>
+              <button type="button" onclick="addQuickNote('No answer')">No answer</button>
+              <button type="button" onclick="addQuickNote('Client said call back')">Call back</button>
+              <button type="button" onclick="addQuickNote('Spoke — scheduling follow-up')">Spoke — follow up</button>
+              <button type="button" onclick="addQuickNote('Not interested')">Not interested</button>
+              <button type="button" onclick="addQuickNote('Wrong number')">Wrong number</button>
+            </div>
+            <div class="cn-compose">
+              <textarea id="callNoteInput" placeholder="Add a custom note…" rows="2"></textarea>
+              <button type="button" class="cn-add" onclick="addCallNote()">Add Note</button>
+            </div>
+            <ul class="cn-list" id="callNotesList"></ul>
+            <p class="cn-empty" id="callNotesEmpty">No notes yet for this lead.</p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══ 01 · OPENER ══ -->
+      <div class="sec">
+        <div class="sec-hd"><span class="sn">01</span><h2>Opener</h2><span class="gl">Warm, fast, confirm who you are</span></div>
+        <hr class="sr">
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"Hey, this is Paul Gipson. I'm just getting back to you about the information you requested on the IUL. How are you doing today?"</span>
+        </div>
+
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder="…"></div>
+
+        <div class="pl nepq">
+          <span class="lb lb-nepq">NEPQ</span>
+          <span class="tx">"What specifically had you reaching out — was it more about the life protection side, the living benefits, or the compounding cash value side?"</span>
+        </div>
+
+        <div class="ans">
+          <span class="lb">CLIENT</span>
+          <ul class="chk">
+            <li><input type="checkbox"> Life Protection</li>
+            <li><input type="checkbox"> Living Benefits</li>
+            <li><input type="checkbox"> Cash Value</li>
+            <li class="other"><input type="checkbox"> Other <input type="text" placeholder="…"></li>
+          </ul>
+        </div>
+
+        <div class="pl">
+          <span class="lb lb-note">NOTE</span>
+          <span class="tx" style="color:var(--note); font-style:italic;">Whatever they say here — echo it back later. <em>"You mentioned earlier you wanted X…"</em> That's your anchor for every objection.</span>
+        </div>
+      </div>
+
+
+      <!-- ══ 02 · INVENTORY ══ -->
+      <div class="sec">
+        <div class="sec-hd"><span class="sn">02</span><h2>Inventory</h2><span class="gl">Find out what they have — savings + life insurance</span></div>
+        <hr class="sr">
+
+        <div class="pl nepq">
+          <span class="lb lb-nepq">NEPQ</span>
+          <span class="tx">"Okay, great. Do you have anything right now that's building you some kind of cash accumulation — anything like a 401(k) or an IRA?"</span>
+        </div>
+
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder="Yes / No / Type + amount…"></div>
+
+        <!-- If YES → employer match -->
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx"><strong>If yes →</strong> "Okay great — does your employer match it?"</span>
+        </div>
+
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder="Yes / No / %"></div>
+
+        <div class="pl">
+          <span class="lb lb-note">NOTE</span>
+          <span class="tx" style="color:var(--note); font-style:italic;">"Oh, that's great. I always tell people — never give up free money." <em>[they'll laugh]</em> — say it every single time.</span>
+        </div>
+
+        <hr class="div">
+
+        <div class="pl nepq">
+          <span class="lb lb-nepq">NEPQ</span>
+          <span class="tx">"Cool. Do you have any kind of life insurance in place — or anything that would protect you while you're living if you were to get sick, injured, or disabled?"</span>
+        </div>
+
+        <div class="ans"><span class="lb">CLIENT</span><textarea placeholder="Work policy / personal policy / none…"></textarea></div>
+
+        <!-- Company car reframe -->
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx"><strong>If they say "through work" →</strong> "That's great — work life insurance is kind of like a company car. If for whatever reason you don't work there anymore, you've got to turn that car back in. It's usually term insurance too, so it's going to expire. And by the time it expires, cost of insurance has skyrocketed for a lot less coverage. So I always want to make sure you've got something you actually own."</span>
+        </div>
+
+        <div class="cap">
+          <div class="cl">Inventory Capture</div>
+          <div class="cgrid">
+            <div class="cf"><label>401k / IRA?</label><input placeholder="Yes / No / Amount $"></div>
+            <div class="cf"><label>Employer match?</label><input placeholder="Yes / No / %"></div>
+            <div class="cf"><label>Other savings?</label><input placeholder=""></div>
+            <div class="cf"><label>Life ins. in place?</label><input placeholder="Work / Personal / None"></div>
+            <div class="cf"><label>Coverage amount</label><input placeholder="$"></div>
+            <div class="cf"><label>Term / Perm / WL?</label><input placeholder=""></div>
+          </div>
+        </div>
+
+        <div class="pl">
+          <span class="lb lb-note">NOTE</span>
+          <span class="tx" style="color:var(--note); font-style:italic;">A lot of people only want the IUL for cash accumulation and don't care about the death benefit. <strong>Plant the seed anyway.</strong> Especially if they're 55+ with only $100/mo to contribute — the cash won't look beautiful at that level. They need to see the value of the whole product, not just one piece.</span>
+        </div>
+      </div>
+
+
+      <!-- ══ 03 · BRIEF BULLET POINTS (before qualification) ══ -->
+      <div class="sec">
+        <div class="sec-hd"><span class="sn">03</span><h2>Brief IUL Overview</h2><span class="gl">Touch the 3 benefits only — keep it SHORT — don't freestyle</span></div>
+        <hr class="sr">
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"All right, so I'm going to touch on the basic bullet points of the IUL with you — and then after we see if you can qualify, I'm going to explain everything a lot more in depth. Sound good?"</span>
+        </div>
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"So an IUL is a life insurance contract where you put your money in and you get an insurance benefit that's going to provide you with three things:"</span>
+        </div>
+
+        <div class="ben">
+          <span class="bn">01</span>
+          <div class="bd">
+            <h4>Permanent Tax-Free Death Benefit</h4>
+            <p>When something happens to you, this transfers to your loved ones. <span class="kw">You're going to leave them with a check instead of a bill.</span></p>
+          </div>
+        </div>
+
+        <div class="ben">
+          <span class="bn">02</span>
+          <div class="bd">
+            <h4>Living Benefits</h4>
+            <p>Covers you while you're alive — terminal, chronic, critical illness or injury. You'd have access to that death benefit money <span class="kw">while you're still living.</span></p>
+          </div>
+        </div>
+
+        <div class="ben">
+          <span class="bn">03</span>
+          <div class="bd">
+            <h4>Cash Accumulation</h4>
+            <p>Grows with compounding interest, participates in the highs of the market, <span class="kw">protected from ever losing</span>, grows tax-deferred, and you take it out <span class="kw">tax-free.</span></p>
+          </div>
+        </div>
+
+        <div class="pl">
+          <span class="lb lb-warn">⚠ STOP</span>
+          <span class="tx" style="color:var(--warn); font-weight:600;"><strong>Do NOT go deeper here.</strong> Keep it brief. If they can't qualify, there's no point going into detail. You're teasing enough to keep them engaged — nothing more.</span>
+        </div>
+      </div>
+
+
+      <!-- ══ 04 · SET THE TABLE ══ -->
+      <div class="sec">
+        <div class="sec-hd"><span class="sn">04</span><h2>Set the Table</h2><span class="gl">Tell them exactly what's happening on this call</span></div>
+        <hr class="sr">
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"Keep in mind — an IUL isn't something you can't just purchase. It's something you have to qualify for, because at the end of the day, this is a life insurance contract. So what we're going to do during this call:"</span>
+        </div>
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"<strong>One</strong> — I'm going to ask you a few underwriting questions to make sure there's nothing that's going to keep you from qualifying.</span>
+        </div>
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx"><strong>Two</strong> — I'm going to walk you through a clear explanation of exactly how the IUL works.</span>
+        </div>
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx"><strong>Three</strong> — Using the inputs you give me, I'm going to design a personalized illustration structured around your situation and the goals you want to achieve.</span>
+        </div>
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx"><strong>Four</strong> — We'll walk through those numbers together, and if it looks good to you, we'll submit a request to one of the major insurance carriers to see if we can get you approved.</span>
+        </div>
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"Sound fair?"</span>
+        </div>
+
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder="Yes / Sure…"></div>
+
+        <hr class="div">
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"All right — a little bit about me. I'm an independent broker. I'm contracted with multiple A-rated carriers across the nation. What that means is I don't work <em>for</em> them — I work <em>for you</em>. My job is to help you figure out the different options available and do the shopping for you to make sure you're in the right situation."</span>
+        </div>
+      </div>
+
+
+      <!-- ══ 05 · WHAT IT TAKES TO QUALIFY ══ -->
+      <div class="sec">
+        <div class="sec-hd"><span class="sn">05</span><h2>What It Takes to Qualify</h2><span class="gl">Frame the 3 things BEFORE diving into underwriting questions</span></div>
+        <hr class="sr">
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"So the insurance carriers look at <strong>three major things</strong>."</span>
+        </div>
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx"><strong>One — Health.</strong> "They can and will see everything in your medical history for the last 10 years to determine your eligibility."</span>
+        </div>
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx"><strong>Two — Record.</strong> "Your driving record and your criminal record."</span>
+        </div>
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx"><strong>Three — Income.</strong> "They just want to make sure it's something you can afford — that you're working, you have a job, and it's comfortable for your budget."</span>
+        </div>
+      </div>
+
+
+      <!-- ══ 06 · UNDERWRITING / QUALIFICATION ══ -->
+      <div class="sec">
+        <div class="sec-hd"><span class="sn">06</span><h2>Underwriting Questions</h2><span class="gl">Thorough — this is NOT final expense. Learn the knockouts.</span></div>
+        <hr class="sr">
+
+        <!-- HEALTH -->
+        <div class="pl nepq">
+          <span class="lb lb-nepq">NEPQ</span>
+          <span class="tx">"All right, so starting with health — are you currently on any prescription medications?"</span>
+        </div>
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder="Medications listed…"></div>
+
+        <div class="pl nepq">
+          <span class="lb lb-nepq">NEPQ</span>
+          <span class="tx">"In the last 10 years, have you been diagnosed with or treated for any major conditions — things like heart disease, cancer, stroke, COPD, diabetes?"</span>
+        </div>
+        <div class="ans"><span class="lb">CLIENT</span><textarea placeholder="Conditions, dates, treatment status…"></textarea></div>
+
+        <div class="pl nepq">
+          <span class="lb lb-nepq">NEPQ</span>
+          <span class="tx">"Height and weight for me?"</span>
+        </div>
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder="Height: ___  Weight: ___"></div>
+
+        <div class="pl nepq">
+          <span class="lb lb-nepq">NEPQ</span>
+          <span class="tx">"Any tobacco or nicotine use — cigarettes, vaping, cigars, chew — in the last 12 months?"</span>
+        </div>
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder="Yes / No / Quit (year)"></div>
+
+        <!-- KNOCKOUT BOX — HEALTH -->
+        <div class="ko-box">
+          <div class="kh">⚠ Health Knockouts — Stop &amp; Pivot to Whole Life</div>
+          <div class="kb">
+            <ul class="chk">
+              <li class="ko"><input type="checkbox"> Diabetes on insulin</li>
+              <li class="ko"><input type="checkbox"> Active cancer treatment (within 2–5 yrs depending on carrier)</li>
+              <li class="ko"><input type="checkbox"> COPD / emphysema</li>
+              <li class="ko"><input type="checkbox"> Heart failure / recent cardiac event (&lt;2 yrs)</li>
+              <li class="ko"><input type="checkbox"> HIV / AIDS</li>
+              <li class="ko"><input type="checkbox"> Recent organ transplant</li>
+              <li class="maybe"><input type="checkbox"> Controlled diabetes (no insulin) — <em>may still qualify, note carrier</em></li>
+              <li class="maybe"><input type="checkbox"> High BP on meds — <em>usually fine</em></li>
+              <li class="maybe"><input type="checkbox"> Overweight but otherwise healthy — <em>depends on BMI</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="div">
+
+        <!-- RECORD -->
+        <div class="pl nepq">
+          <span class="lb lb-nepq">NEPQ</span>
+          <span class="tx">"Any DUIs or reckless driving in the last 5 years?"</span>
+        </div>
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder="Yes / No / Year if yes"></div>
+
+        <div class="pl nepq">
+          <span class="lb lb-nepq">NEPQ</span>
+          <span class="tx">"Any felonies in the last 10 years?"</span>
+        </div>
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder="Yes / No / Year if yes"></div>
+
+        <div class="ko-box">
+          <div class="kh">⚠ Record Knockouts</div>
+          <div class="kb">
+            <ul class="chk">
+              <li class="ko"><input type="checkbox"> DUI / reckless driving within last 5 years</li>
+              <li class="ko"><input type="checkbox"> Felony within last 10 years</li>
+              <li class="ko"><input type="checkbox"> Currently incarcerated</li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="div">
+
+        <!-- INCOME -->
+        <div class="pl nepq">
+          <span class="lb lb-nepq">NEPQ</span>
+          <span class="tx">"And what do you do for work right now?"</span>
+        </div>
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder="Occupation / self-employed / retired…"></div>
+
+        <div class="pl nepq">
+          <span class="lb lb-nepq">NEPQ</span>
+          <span class="tx">"And roughly what's your household income?"</span>
+        </div>
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder="$"></div>
+      </div>
+
+
+      <!-- ══ 07 · WHOLE LIFE PIVOT ══ -->
+      <div class="sec">
+        <div class="sec-hd"><span class="sn">07</span><h2>Whole Life Pivot</h2><span class="gl">If a knockout is triggered — do this BEFORE finishing full UW</span></div>
+        <hr class="sr">
+
+        <div class="pivot-box">
+          <div class="ph">🔄 Trigger: Knockout Identified — Pivot Here</div>
+          <div class="pb">
+            <div class="pl">
+              <span class="lb lb-pivot">PIVOT</span>
+              <span class="tx">"Hey, just to be really transparent with you — due to <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, it's going to be really hard to get you qualified for an IUL. Luckily, like I said, I'm contracted with all the top A-rated carriers, so I'm going to have something for you no matter what. I'm still going to try my hardest to get you approved — but even if we can't, I'm still going to have something that's going to protect you and be the best for your situation. Cool?"</span>
+            </div>
+            <div class="pl" style="margin-top:8px;">
+              <span class="lb lb-pivot">PIVOT</span>
+              <span class="tx"><strong>Then →</strong> Skip the full IUL explanation. Get a contribution amount. Figure out what coverage you can get them with a whole life product. Walk them through it. <em>Don't apologize. Be direct. Remind them what they said about their family.</em></span>
+            </div>
+            <div class="pl" style="margin-top:8px;">
+              <span class="lb lb-note">NOTE</span>
+              <span class="tx" style="color:var(--note); font-style:italic;">"I know you wanted the IUL — we all want it. But that doesn't work for your situation. What I do know is that you have <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> kids and no life insurance. And you already told me that would look catastrophic. So let's make sure you have something."</span>
+            </div>
+            <div class="pl" style="margin-top:8px;">
+              <span class="lb lb-note">NOTE</span>
+              <span class="tx" style="color:var(--note); font-style:italic;">Whole life pitch: "This is going to grow you 3–5% on your money — and it's not based on the market. It's guaranteed. So if the market crashes, there's no floor to hit. You're still making 3–5%."</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══ 08 · FULL IUL EXPLANATION (qualified only) ══ -->
+      <div class="sec">
+        <div class="sec-hd"><span class="sn">08</span><h2>Full IUL Explanation</h2><span class="gl">Only if they passed UW — NOW go deep. Use this word-for-word.</span></div>
+        <hr class="sr">
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"All right — so we're going to get into the fun stuff on how an IUL actually works."</span>
+        </div>
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"So like I said, an IUL is a life insurance contract where you put your money into it, and part of that money goes towards the cost of insurance that's going to provide you with:"</span>
+        </div>
+
+        <!-- BENEFIT 1 -->
+        <div class="ben">
+          <span class="bn">01</span>
+          <div class="bd">
+            <h4>Permanent Tax-Free Death Benefit — say this every single time:</h4>
+            <p><strong>"If you were to suddenly pass away, this is what's going to transfer over to your loved ones. You're going to leave them with a check instead of a bill. No one's having to create a GoFundMe to afford those final expenses."</strong></p>
+            <p style="margin-top:8px;">"Also — this is <strong>immediate coverage</strong>. If the carrier came back and said 'congratulations, you're approved,' took that first premium payment, and you were to pass away the next day — that death benefit would immediately transfer over to your loved ones."</p>
+          </div>
+        </div>
+
+        <div class="power">
+          <span class="tag">Say this every single time — never skip it</span>
+          <p>"You're going to leave them with a <em>check</em> instead of a bill."</p>
+        </div>
+
+        <!-- BENEFIT 2 -->
+        <div class="ben">
+          <span class="bn">02</span>
+          <div class="bd">
+            <h4>Living Benefits — give the full list:</h4>
+            <p>"If you were to get something like a <strong>terminal illness</strong> — meaning you have 12 months or less to live. If you were to get a <strong>chronic illness</strong> — meaning you're unable to perform two of your daily living functions like eating, bathing, walking, dressing yourself. If you were to get a <strong>critical illness</strong> — like a heart attack, stroke, or cancer. Or a <strong>critical injury</strong> — like a brain injury, paralysis, or a severe burn — you would have access to a portion of that death benefit while you're still living."</p>
+            <p style="margin-top:8px;">"This is what would cover your medical expenses, take care of your rent or mortgage, fund a business, take care of your kids — if you were to get sick or injured and be unable to work."</p>
+          </div>
+        </div>
+
+        <!-- BENEFIT 3 -->
+        <div class="ben">
+          <span class="bn">03</span>
+          <div class="bd">
+            <h4>Cash Accumulation — then the market explanation:</h4>
+            <p>"The rest of the money goes into a savings account we call the <strong>cash value</strong>. The money will grow and compound with an interest rate. It grows <strong>tax-deferred</strong>. And when you take the money out, you take it out <strong>tax-free</strong>."</p>
+          </div>
+        </div>
+
+        <!-- MARKET EXPLANATION -->
+        <div class="pl" style="margin-top:16px;">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"Now — what an IUL stands for is Indexed Universal Life. The word <strong>index</strong> is important — because it means the money in your account is not directly invested in the stock market, but it <em>follows</em> the stock market."</span>
+        </div>
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"We all understand that if you put your money in the stock market and the market goes up, you make money — and if the market goes down, you lose money. Right?"</span>
+        </div>
+
+        <div class="pl">
+          <span class="lb lb-warn">WAIT</span>
+          <span class="tx" style="color:var(--warn); font-weight:600;">Do NOT move forward until they say "right" or "yes." You need to know they are engaged and following you. Pause. Let them respond.</span>
+        </div>
+
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder='"Right." / "Yes." / "Got it."'></div>
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"Perfect. So with an IUL — when the market goes up, you participate in those highs. The interest you're making can be really good — anywhere from <strong>8 to 12%</strong> on your money. But if the market goes down, you get a guarantee from the insurance company <strong>not to lose any money.</strong>"</span>
+        </div>
+
+        <!-- MARKET EXAMPLE -->
+        <div class="mkt">
+          <div class="side">
+            <h4>401(k) / IRA — 2022</h4>
+            <div class="big">−20%</div>
+            <p>"$100K in your 401(k) — now you only have $80K. That's real money, gone."</p>
+          </div>
+          <div class="side good">
+            <h4>Your IUL — same year</h4>
+            <div class="big">$0 lost</div>
+            <p>"You wouldn't have really made anything — your money would have stayed the same. But <strong>more importantly, you wouldn't have lost anything.</strong> Your money is always protected."</p>
+          </div>
+        </div>
+
+        <div class="pl nepq">
+          <span class="lb lb-nepq">NEPQ</span>
+          <span class="tx">"Does that make sense?"</span>
+        </div>
+
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder='"Yes." / "That makes sense." / "Why don't more people have this?"'></div>
+
+        <div class="pl">
+          <span class="lb lb-note">NOTE</span>
+          <span class="tx" style="color:var(--note); font-style:italic;">Almost everyone says "that makes sense, why don't more people have this?" — answer: "It's a lot more exclusive to qualify for. But now you know."</span>
+        </div>
+
+        <div class="pl">
+          <span class="lb lb-warn">⚠ DON'T</span>
+          <span class="tx" style="color:var(--warn); font-weight:600;">Do NOT go into cap rates, floors, ceilings, participation rates, indexes, or any technical detail here. Confused people take no action. Keep it to these three features. <strong>Do not freestyle.</strong></span>
+        </div>
+      </div>
+
+
+      <!-- ══ 09 · ILLUSTRATION WALKTHROUGH ══ -->
+      <div class="sec">
+        <div class="sec-hd"><span class="sn">09</span><h2>Illustration Walkthrough</h2><span class="gl">Pen and paper — have them write it down with you</span></div>
+        <hr class="sr">
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"All right — <strong>grab a pen and paper for me</strong>. I'm going to have you write a couple things down."</span>
+        </div>
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"So putting <strong><span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></strong> into this monthly, at your age, being a <span class="blank">&nbsp;&nbsp;non-smoker / smoker&nbsp;&nbsp;</span> — this is going to get you:"</span>
+        </div>
+
+        <table class="illus">
+          <thead>
+            <tr><th>Line Item</th><th>Say it / Write it</th><th>Capture</th></tr>
+          </thead>
+          <tbody>
+            <tr class="hl">
+              <td>Monthly Contribution</td>
+              <td>"Write down: monthly — [amount]"</td>
+              <td><input placeholder="$"></td>
+            </tr>
+            <tr>
+              <td>Permanent Tax-Free Death Benefit</td>
+              <td>"Write: permanent tax-free death benefit — [amount]"</td>
+              <td><input placeholder="$"></td>
+            </tr>
+            <tr>
+              <td>Living Benefits</td>
+              <td>"Write: living benefits — terminal, chronic, critical illness, critical injury"<br><span style="font-size:12px;color:var(--ink-3);">Give the full description here — terminal 12mo, chronic = 2 ADLs, critical = heart/stroke/cancer, injury = brain/paralysis/burn</span></td>
+              <td><input placeholder="Included / rider details"></td>
+            </tr>
+            <tr>
+              <td>Illustrated Rate</td>
+              <td>"This is illustrated at a <em>conservative</em> [rate]% — but over the past 20 years we've seen an average closer to 12%. The carriers like to underpromise and overdeliver."</td>
+              <td><input placeholder="% (conservative)"></td>
+            </tr>
+            <tr>
+              <td>Cash Value — Year 10</td>
+              <td>"Write: 10 years — [amount]"</td>
+              <td><input placeholder="$"></td>
+            </tr>
+            <tr>
+              <td>Cash Value — Year 15</td>
+              <td>"Write: 15 years — [amount]"</td>
+              <td><input placeholder="$"></td>
+            </tr>
+            <tr>
+              <td>Cash Value — Year 20</td>
+              <td>"Write: 20 years — [amount]"</td>
+              <td><input placeholder="$"></td>
+            </tr>
+            <tr>
+              <td>Carrier</td>
+              <td>&nbsp;</td>
+              <td><input placeholder=""></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="power">
+          <span class="tag">Say this every time after reviewing the numbers</span>
+          <p>"The insurance carriers just like to <em>underpromise and overdeliver</em> — so these numbers could easily look a lot better."</p>
+        </div>
+
+        <div class="pl nepq">
+          <span class="lb lb-nepq">NEPQ</span>
+          <span class="tx">"Do you have any questions on that? Do you like those numbers?"</span>
+        </div>
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder="…"></div>
+
+        <div class="pl nepq">
+          <span class="lb lb-nepq">NEPQ</span>
+          <span class="tx">"Is the <span class="blank">&nbsp;&nbsp;$&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> comfortable for you every single month — for the long term?"</span>
+        </div>
+        <div class="ans"><span class="lb">CLIENT</span><input placeholder="Yes / No / Let me think…"></div>
+      </div>
+
+
+      <!-- ══ 10 · CLOSE ══ -->
+      <div class="sec">
+        <div class="sec-hd"><span class="sn">10</span><h2>The Close</h2><span class="gl">Simple — submit a request for coverage</span></div>
+        <hr class="sr">
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"Okay, cool. So the way we can see if we can get you approved is by submitting a request for coverage. I'm going to pull that up — I just want to make sure I have the correct spelling of your name, and we're going to go over the medical we already went over, just a little more in depth."</span>
+        </div>
+
+        <div class="pl">
+          <span class="lb lb-note">NOTE</span>
+          <span class="tx" style="color:var(--note); font-style:italic;">This is a soft close — you're not saying "are you ready to buy?" You're saying "let's see if we can get you approved." It removes resistance. They already did the work — now you're just submitting.</span>
+        </div>
+
+        <hr class="div">
+
+        <!-- Objections -->
+        <div class="obj">
+          <div class="oh">Objection: "I need to think about it."</div>
+          <div class="ob"><div class="pl"><span class="lb lb-paul">PAUL</span><span class="tx">"Of course. Is there a specific part you're unsure about, or is it more about the timing?" — identify the real objection, then address it.</span></div></div>
+        </div>
+
+        <div class="obj">
+          <div class="oh">Objection: "I need to talk to my spouse."</div>
+          <div class="ob"><div class="pl"><span class="lb lb-paul">PAUL</span><span class="tx">"Absolutely — can we get them on a quick call together this week? I want to make sure they have the same picture you do."</span></div></div>
+        </div>
+
+        <div class="obj">
+          <div class="oh">Objection: "I can't afford it."</div>
+          <div class="ob"><div class="pl"><span class="lb lb-paul">PAUL</span><span class="tx">"What if we designed it around a smaller number? Even $150–$200 a month. Locking in your health rating today is the most valuable thing — even at a lower amount. Your rate only goes one direction over time."</span></div></div>
+        </div>
+
+        <div class="obj">
+          <div class="oh">Objection: "I already have coverage through work."</div>
+          <div class="ob"><div class="pl"><span class="lb lb-paul">PAUL</span><span class="tx">"That's great — and I'd never tell you to drop it. But remember what I said about the company car. The day you leave that job, you hand it back. What you own personally goes with you everywhere, forever. These work side by side."</span></div></div>
+        </div>
+
+        <hr class="div">
+
+        <div class="cap">
+          <div class="cl">Call Outcome</div>
+          <div class="cgrid">
+            <div class="cf"><label>Decision</label><input placeholder="Applied / Follow-up / Pivot WL / Not interested"></div>
+            <div class="cf"><label>Follow-up Date</label><input placeholder=""></div>
+            <div class="cf"><label>Carrier / Product</label><input placeholder=""></div>
+            <div class="cf"><label>Application Sent?</label><input placeholder="Yes / No"></div>
+            <div class="cf"><label>Monthly Amount</label><input placeholder="$"></div>
+            <div class="cf"><label>Next Action</label><input placeholder=""></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══ 11 · SEND-OFF ══ -->
+      <div class="sec" style="margin-bottom:40px;">
+        <div class="sec-hd"><span class="sn">11</span><h2>Send-Off</h2><span class="gl">Plant the advisor-for-life seed</span></div>
+        <hr class="sr">
+
+        <div class="pl">
+          <span class="lb lb-paul">PAUL</span>
+          <span class="tx">"Last thing before we hang up — save my number. I'm not a one-and-done broker. Once we set this up, I'm your insurance person for life. Policy reviews, questions, changes — you call me directly. You're stuck with me."</span>
+        </div>
+
+        <div class="pl">
+          <span class="lb lb-note">NOTE</span>
+          <span class="tx" style="color:var(--note); font-style:italic;">Send a personal follow-up text or email within 1 hour of the call — reiterate one thing they said that was important to them. Personal touches close deals.</span>
+        </div>
+      </div>
+
+      <!-- footer -->
+      <div style="margin-top:48px; padding-top:18px; border-top:2px solid var(--ink);
+        display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px;">
+        <span style="font-weight:800; font-size:14px; letter-spacing:.04em;">PAUL GIPSON · Independent Insurance Broker</span>
+        <span style="font-size:12px; color:var(--ink-3);">PaulGipson.com · NPN #21670586 · CA · IA · KS · MD · MI · OH · SC · TX · VA · WV</span>
+      </div>
+      <p style="font-size:11px; color:var(--ink-3); margin-top:10px; line-height:1.6;">
+        Insurance products are subject to underwriting approval and vary by carrier and state. Guarantees rely on the claims-paying ability of the issuing insurer. Informational only — not financial, tax, or legal advice.
+      </p>
+
+    </td></tr></tbody>
+    <tfoot><tr><td class="ftr-space"></td></tr></tfoot>
+  </table>
+
+  <!-- Bottom Action Bar -->
+  <div class="bottom-actions screen-only">
+    <div class="ba-left">
+      <div class="bal-title"><i></i>End of Call</div>
+      <div class="bal-sub">PAUL GIPSON &nbsp;·&nbsp; PaulGipson.com &nbsp;·&nbsp; NPN #21670586</div>
+    </div>
+    <div class="ba-btns">
+      <button class="ba-btn save" onclick="saveCall()">&#10515;&nbsp; Save Call Notes</button>
+      <button class="ba-btn print" onclick="window.print()">&#10711;&nbsp; Print / Save PDF</button>
+    </div>
+  </div>
+</main>
+
+    </td></tr></tbody>
+    <tfoot><tr><td class="ftr-space"></td></tr></tfoot>
+  </table>
+</main>
+<script>
+// ── CSV Import Engine ──────────────────────────────────────────────
+
+// Field definitions: id → array of fuzzy header matches (lowercase)
+const FIELD_MAP = [
+  { id: 'intake-fname',   label: 'First Name',       keys: ['first_name','firstname','first','fname','given_name','given'] },
+  { id: 'intake-lname',   label: 'Last Name',        keys: ['last_name','lastname','last','lname','surname','family_name'] },
+  { id: 'intake-age',     label: 'Age (Number)',     keys: ['age','current_age','age_num','years_old','age_years','lead_age','age_number'] },
+  { id: 'intake-dob',     label: 'Date of Birth',    keys: ['dob','date_of_birth','birthdate','birth_date','birthday','birth','dateofbirth'] },
+  { id: 'intake-state',   label: 'State',            keys: ['state','st','province','location','region'] },
+  { id: 'intake-occ',     label: 'Occupation',       keys: ['occupation','job','employment','employer','job_title','title','position','profession'] },
+  { id: 'intake-phone',  label: 'Phone',            keys: ['other_phone_1','otherphone1','other_phone','phone','phone_number','mobile','home','work','cell','phone1','primaryphone','tel','telephone','home_phone','work_phone','cell_phone','contact_phone'] },
+  { id: 'intake-email',  label: 'Email',            keys: ['email','email_address','primaryemail','e_mail','emailaddress','contact_email'] },
+  { id: 'intake-source',  label: 'Lead Source',      keys: ['source','lead_source','lead_type','utm_source','leadsource','channel','referral','ref'] },
+  { id: 'intake-goal',    label: 'Stated Goal / Notes', keys: ['lead_partner_notes','notes','note','comments','comment','reason','interested_in','interest','message','description','details','info'] },
+];
+
+let csvHeaders = [];
+let csvRows    = [];
+let colMapping = {}; // fieldId → csvHeader
+let activeLeadIdx = -1;
+let leadsVisible = true;
+const CALL_TRACKER_KEY = 'scriptCrmCallTracker';
+const CALL_NOTES_KEY = 'scriptCrmCallNotes';
+const APP_STATE_KEY = 'scriptCrmAppState';
+const LEAD_SESSIONS_KEY = 'scriptCrmLeadSessions';
+let callCounts = {};
+let callNotes = {};
+let leadSessions = {};
+let saveTimer = null;
+
+function loadCallCounts() {
+  try { callCounts = JSON.parse(localStorage.getItem(CALL_TRACKER_KEY)) || {}; }
+  catch (e) { callCounts = {}; }
+}
+
+function saveCallCounts() {
+  try { localStorage.setItem(CALL_TRACKER_KEY, JSON.stringify(callCounts)); }
+  catch (e) {}
+}
+
+function loadCallNotes() {
+  try { callNotes = JSON.parse(localStorage.getItem(CALL_NOTES_KEY)) || {}; }
+  catch (e) { callNotes = {}; }
+}
+
+function saveCallNotes() {
+  try { localStorage.setItem(CALL_NOTES_KEY, JSON.stringify(callNotes)); }
+  catch (e) {}
+}
+
+function loadLeadSessions() {
+  try { leadSessions = JSON.parse(localStorage.getItem(LEAD_SESSIONS_KEY)) || {}; }
+  catch (e) { leadSessions = {}; }
+}
+
+function saveLeadSessions() {
+  try { localStorage.setItem(LEAD_SESSIONS_KEY, JSON.stringify(leadSessions)); }
+  catch (e) {}
+}
+
+loadCallCounts();
+loadCallNotes();
+loadLeadSessions();
+
+function getCurrentLeadKey() {
+  if (activeLeadIdx >= 0 && csvRows[activeLeadIdx]) return getLeadKey(csvRows[activeLeadIdx]);
+  return '_draft';
+}
+
+function persistableFields() {
+  return document.querySelectorAll('.intake input, .sec input:not([type=button]), .sec textarea');
+}
+
+function fieldKeyFor(el) {
+  if (el.id === 'callNoteInput' || el.id === 'csvInput') return null;
+  if (el.closest('.mapper-overlay') || el.closest('.csv-bar') || el.closest('.lead-panel')) return null;
+  if (el.id) return el.id;
+  const sec = el.closest('.sec') || el.closest('.intake');
+  if (!sec) return null;
+  const secKey = sec.classList.contains('intake') ? 'intake' : (sec.querySelector('.sn')?.textContent?.trim() || 'sec');
+  const scope = sec.querySelectorAll('input:not([type=file]):not([type=button]), textarea');
+  const idx = Array.from(scope).indexOf(el);
+  return idx >= 0 ? `${secKey}#${idx}` : null;
+}
+
+function collectFormState() {
+  const fields = {};
+  persistableFields().forEach(el => {
+    const key = fieldKeyFor(el);
+    if (!key) return;
+    if (el.type === 'checkbox') fields[key] = { t: 'c', v: el.checked };
+    else fields[key] = { t: 'v', v: el.value };
+  });
+  return fields;
+}
+
+function applyFormState(fields) {
+  if (!fields) return;
+  persistableFields().forEach(el => {
+    const key = fieldKeyFor(el);
+    const saved = key ? fields[key] : null;
+    if (!saved) return;
+    if (saved.t === 'c') el.checked = !!saved.v;
+    else el.value = saved.v ?? '';
+  });
+}
+
+function saveCurrentLeadSession() {
+  const key = getCurrentLeadKey();
+  leadSessions[key] = { fields: collectFormState(), updated: Date.now() };
+  saveLeadSessions();
+}
+
+function saveAppState() {
+  const state = {
+    v: 1,
+    csvHeaders,
+    csvRows,
+    colMapping,
+    activeLeadIdx,
+    leadsVisible,
+  };
+  try { localStorage.setItem(APP_STATE_KEY, JSON.stringify(state)); }
+  catch (e) {}
+}
+
+function schedulePersist() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    saveCurrentLeadSession();
+    saveAppState();
+  }, 300);
+}
+
+function populateLeadFromCsv(i) {
+  const row = csvRows[i];
+  if (!row) return;
+  function getCol(fieldId) {
+    const h = colMapping[fieldId];
+    if (!h) return '';
+    const idx = csvHeaders.indexOf(h);
+    return idx >= 0 ? (row[idx] || '') : '';
+  }
+  for (const field of FIELD_MAP) {
+    if (field.id === 'intake-phone' || field.id === 'intake-email') continue;
+    const el = document.getElementById(field.id);
+    if (!el) continue;
+    const val = getCol(field.id);
+    el.value = val;
+    if (val) { el.classList.remove('filled'); void el.offsetWidth; el.classList.add('filled'); }
+  }
+  const contactEl = document.getElementById('intake-contact');
+  if (contactEl) {
+    const contact = getPhoneValue(row);
+    contactEl.value = contact;
+    if (contact) { contactEl.classList.remove('filled'); void contactEl.offsetWidth; contactEl.classList.add('filled'); }
+  }
+}
+
+function restoreAppState() {
+  try {
+    const raw = localStorage.getItem(APP_STATE_KEY);
+    if (!raw) { renderCallNotes(); return; }
+    const state = JSON.parse(raw);
+    csvHeaders = state.csvHeaders || [];
+    csvRows = state.csvRows || [];
+    colMapping = state.colMapping || {};
+    activeLeadIdx = typeof state.activeLeadIdx === 'number' ? state.activeLeadIdx : -1;
+    if (typeof state.leadsVisible === 'boolean') leadsVisible = state.leadsVisible;
+
+    if (csvRows.length) {
+      renderLeads();
+      if (activeLeadIdx >= 0 && activeLeadIdx < csvRows.length) {
+        populateLeadFromCsv(activeLeadIdx);
+        const key = getLeadKey(csvRows[activeLeadIdx]);
+        if (leadSessions[key]?.fields) applyFormState(leadSessions[key].fields);
+      } else if (leadSessions['_draft']?.fields) {
+        applyFormState(leadSessions['_draft'].fields);
+      }
+      document.querySelectorAll('.lead-row').forEach(r => {
+        r.classList.toggle('active', parseInt(r.dataset.idx, 10) === activeLeadIdx);
+      });
+    } else if (leadSessions['_draft']?.fields) {
+      applyFormState(leadSessions['_draft'].fields);
+    }
+    renderCallNotes();
+    updateLeadsToggle();
+  } catch (e) {
+    renderCallNotes();
+  }
+}
+
+function setupPersistListeners() {
+  document.addEventListener('input', e => {
+    if (e.target.matches('.intake input, .sec input, .sec textarea')) schedulePersist();
+  }, true);
+  document.addEventListener('change', e => {
+    if (e.target.matches('.intake input[type=checkbox], .sec input[type=checkbox]')) schedulePersist();
+  }, true);
+  window.addEventListener('beforeunload', () => {
+    saveCurrentLeadSession();
+    saveAppState();
+  });
+}
+
+function getLeadKey(row) {
+  for (const h of csvHeaders) {
+    const norm = h.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (norm === 'leadid' || norm === 'id') {
+      const idx = csvHeaders.indexOf(h);
+      const val = (row[idx] || '').trim();
+      if (val) return `id:${val}`;
+    }
+  }
+  const phone = getPhoneValue(row).replace(/\D/g, '');
+  if (phone) return `phone:${phone}`;
+  const fnameIdx = colMapping['intake-fname'] ? csvHeaders.indexOf(colMapping['intake-fname']) : -1;
+  const lnameIdx = colMapping['intake-lname'] ? csvHeaders.indexOf(colMapping['intake-lname']) : -1;
+  const fname = fnameIdx >= 0 ? (row[fnameIdx] || '').trim() : '';
+  const lname = lnameIdx >= 0 ? (row[lnameIdx] || '').trim() : '';
+  const name = [fname, lname].filter(Boolean).join(' ');
+  if (name) return `name:${name.toLowerCase()}`;
+  return `row:${row.join('|')}`;
+}
+
+function getCallCount(row) {
+  return callCounts[getLeadKey(row)] || 0;
+}
+
+function incrementCall(i, e) {
+  if (e) { e.stopPropagation(); e.preventDefault(); }
+  const row = csvRows[i];
+  if (!row) return;
+  const key = getLeadKey(row);
+  callCounts[key] = (callCounts[key] || 0) + 1;
+  saveCallCounts();
+  renderLeads();
+}
+
+function decrementCall(i, e) {
+  if (e) { e.stopPropagation(); e.preventDefault(); }
+  const row = csvRows[i];
+  if (!row) return;
+  const key = getLeadKey(row);
+  const next = Math.max(0, (callCounts[key] || 0) - 1);
+  if (next === 0) delete callCounts[key];
+  else callCounts[key] = next;
+  saveCallCounts();
+  renderLeads();
+}
+
+function getCallNotes(row) {
+  return callNotes[getLeadKey(row)] || [];
+}
+
+function formatNoteTime(ts) {
+  const d = new Date(ts);
+  return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+}
+
+function renderCallNotes() {
+  const panel = document.getElementById('callNotesPanel');
+  const list = document.getElementById('callNotesList');
+  const empty = document.getElementById('callNotesEmpty');
+  const hint = document.getElementById('callNotesHint');
+  const input = document.getElementById('callNoteInput');
+  if (!panel || !list || !empty || !hint) return;
+
+  const hasLead = activeLeadIdx >= 0 && csvRows[activeLeadIdx];
+  panel.classList.toggle('disabled', !hasLead);
+  if (!hasLead) {
+    list.innerHTML = '';
+    empty.style.display = 'block';
+    empty.textContent = 'Load a lead to log notes.';
+    hint.textContent = 'Load a lead to log notes';
+    if (input) input.value = '';
+    return;
+  }
+
+  const row = csvRows[activeLeadIdx];
+  const notes = getCallNotes(row);
+  const fname = colMapping['intake-fname'] ? row[csvHeaders.indexOf(colMapping['intake-fname'])] : '';
+  const lname = colMapping['intake-lname'] ? row[csvHeaders.indexOf(colMapping['intake-lname'])] : '';
+  const name = [fname, lname].filter(Boolean).join(' ') || 'this lead';
+  hint.textContent = `Notes for ${name}`;
+
+  list.innerHTML = notes.map((note, idx) => `
+    <li>
+      <span class="cn-text">${esc(note.text)}</span>
+      <span class="cn-when">${esc(formatNoteTime(note.ts))}</span>
+      <button type="button" class="cn-del" onclick="deleteCallNote(${idx})" title="Delete note" aria-label="Delete note">×</button>
+    </li>
+  `).join('');
+  empty.style.display = notes.length ? 'none' : 'block';
+  empty.textContent = 'No notes yet for this lead.';
+}
+
+function addCallNote(text) {
+  if (activeLeadIdx < 0 || !csvRows[activeLeadIdx]) return;
+  const input = document.getElementById('callNoteInput');
+  const noteText = (text || (input ? input.value : '')).trim();
+  if (!noteText) return;
+  const row = csvRows[activeLeadIdx];
+  const key = getLeadKey(row);
+  if (!callNotes[key]) callNotes[key] = [];
+  callNotes[key].unshift({ ts: new Date().toISOString(), text: noteText });
+  saveCallNotes();
+  if (input && !text) input.value = '';
+  renderCallNotes();
+  renderLeads();
+  saveAppState();
+}
+
+function addQuickNote(text) {
+  addCallNote(text);
+}
+
+function deleteCallNote(index) {
+  if (activeLeadIdx < 0 || !csvRows[activeLeadIdx]) return;
+  const row = csvRows[activeLeadIdx];
+  const key = getLeadKey(row);
+  if (!callNotes[key]) return;
+  callNotes[key].splice(index, 1);
+  if (!callNotes[key].length) delete callNotes[key];
+  saveCallNotes();
+  renderCallNotes();
+  renderLeads();
+}
+
+function updateLeadsToggle() {
+  const btn = document.getElementById('leadsToggle');
+  const wrap = document.getElementById('leadsWrap');
+  if (!btn || !wrap) return;
+  const hasLeads = csvRows.length > 0;
+  btn.style.display = hasLeads ? 'inline-block' : 'none';
+  btn.textContent = leadsVisible ? 'Hide Leads' : 'Show Leads';
+  btn.setAttribute('aria-expanded', leadsVisible ? 'true' : 'false');
+  wrap.classList.toggle('leads-hidden', hasLeads && !leadsVisible);
+}
+
+function toggleLeadsView() {
+  leadsVisible = !leadsVisible;
+  updateLeadsToggle();
+  saveAppState();
+}
+
+// ── Parse CSV (handles quoted fields) ──
+function parseCSV(text) {
+  const lines = text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').filter(l=>l.trim());
+  const result = [];
+  for (const line of lines) {
+    const row = [];
+    let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQ && line[i+1] === '"') { cur += '"'; i++; }
+        else inQ = !inQ;
+      } else if (ch === ',' && !inQ) {
+        row.push(cur.trim()); cur = '';
+      } else { cur += ch; }
+    }
+    row.push(cur.trim());
+    result.push(row);
+  }
+  return result;
+}
+
+// ── Auto-map headers ──
+function headerLooksLikeEmail(h) {
+  return /\bemail\b|e-mail/i.test(h);
+}
+function headerLooksLikePhone(h) {
+  const t = h.trim();
+  return /\bphone\b|\bmobile\b|\bcell\b|\btel\b/i.test(t) || /^(home|work|mobile)$/i.test(t);
+}
+function headerMatchesField(fieldId, h) {
+  if (fieldId === 'intake-phone' && headerLooksLikeEmail(h)) return false;
+  if (fieldId === 'intake-email' && headerLooksLikePhone(h) && !headerLooksLikeEmail(h)) return false;
+  if (fieldId === 'intake-occ' && headerLooksLikePhone(h)) return false;
+  return true;
+}
+
+function phoneColumnPriority(h) {
+  const t = h.trim().toLowerCase();
+  if (/other\s*phone/.test(t)) return 0;
+  if (t === 'mobile') return 1;
+  if (t === 'home') return 2;
+  if (t === 'work') return 3;
+  if (/\bphone\b/.test(t)) return 4;
+  return 5;
+}
+
+function getPhoneColumns() {
+  return csvHeaders
+    .filter(h => headerLooksLikePhone(h))
+    .sort((a, b) => phoneColumnPriority(a) - phoneColumnPriority(b));
+}
+
+function formatPhone(raw) {
+  const digits = String(raw || '').replace(/\D/g, '');
+  if (digits.length === 10) return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+  if (digits.length === 11 && digits[0] === '1') return `(${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
+  return String(raw || '').trim();
+}
+
+function getPhoneValue(row) {
+  for (const h of getPhoneColumns()) {
+    const idx = csvHeaders.indexOf(h);
+    const val = idx >= 0 ? (row[idx] || '').trim() : '';
+    if (val) return formatPhone(val);
+  }
+  return '';
+}
+
+function autoMap(headers) {
+  const mapping = {};
+  const used = new Set();
+  for (const field of FIELD_MAP) {
+    for (const h of headers) {
+      if (!headerMatchesField(field.id, h)) continue;
+      const norm = h.toLowerCase().replace(/[^a-z0-9]/g,'_').replace(/_+/g,'_');
+      const normAlt = h.toLowerCase().replace(/[^a-z0-9]/g,'');
+      if (field.keys.includes(norm) || field.keys.includes(normAlt)) {
+        if (!used.has(h)) { mapping[field.id] = h; used.add(h); break; }
+      }
+    }
+    // fuzzy: check if any key is contained in the header (min 4 chars to avoid false matches)
+    if (!mapping[field.id]) {
+      for (const h of headers) {
+        if (!headerMatchesField(field.id, h)) continue;
+        const hn = h.toLowerCase().replace(/[^a-z0-9]/g,'');
+        if (field.keys.some(k => {
+          if (k.length < 4) return hn === k || hn.endsWith(k) || hn.startsWith(k);
+          return hn.includes(k) || k.includes(hn);
+        })) {
+          if (!used.has(h)) { mapping[field.id] = h; used.add(h); break; }
+        }
+      }
+    }
+  }
+  return mapping;
+}
+
+// ── Check if all fields mapped ──
+function needsMapper(mapping) {
+  const required = ['intake-fname','intake-lname'];
+  const hasPhoneCol = csvHeaders.some(h => headerLooksLikePhone(h));
+  return required.some(id => !mapping[id]) || !hasPhoneCol;
+}
+
+// ── File input handler ──
+document.getElementById('csvInput').addEventListener('change', function(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const parsed = parseCSV(ev.target.result);
+    if (parsed.length < 2) { alert('CSV appears empty or has no data rows.'); return; }
+    csvHeaders = parsed[0];
+    csvRows    = parsed.slice(1).filter(r => r.some(c => c));
+    colMapping = autoMap(csvHeaders);
+    if (needsMapper(colMapping)) {
+      openMapper();
+    } else {
+      renderLeads();
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+// ── Render lead list ──
+function renderLeads() {
+  const list = document.getElementById('leadList');
+  const panel = document.getElementById('leadPanel');
+  const status = document.getElementById('csvStatus');
+  const clr = document.getElementById('csvClear');
+  list.innerHTML = '';
+  if (!csvRows.length) return;
+
+  function getCol(row, fieldId) {
+    const h = colMapping[fieldId];
+    if (!h) return '';
+    const idx = csvHeaders.indexOf(h);
+    return idx >= 0 ? (row[idx] || '') : '';
+  }
+
+  csvRows.forEach((row, i) => {
+    const fname   = getCol(row,'intake-fname');
+    const lname   = getCol(row,'intake-lname');
+    const contact = getPhoneValue(row);
+    const age     = getCol(row,'intake-age');   // age number
+    const dob     = getCol(row,'intake-dob');   // date of birth
+    const state   = getCol(row,'intake-state');
+    const name    = [fname, lname].filter(Boolean).join(' ') || `Lead ${i+1}`;
+    const calls   = getCallCount(row);
+    const notes   = getCallNotes(row);
+
+    const div = document.createElement('div');
+    div.className = 'lead-row' + (i === activeLeadIdx ? ' active' : '') + (calls > 0 ? ' called' : '') + (notes.length ? ' has-notes' : '');
+    if (notes.length) div.title = notes[0].text;
+    div.dataset.idx = i;
+    div.innerHTML = `
+      <span class="lc name">${esc(name)}</span>
+      <span class="lc">${esc(contact)}</span>
+      <span class="lc age">${esc(age)}</span>
+      <span class="lc state">${esc(state)}</span>
+      <span class="lc">${esc(dob)}</span>
+      <span class="call-track">
+        <button type="button" class="call-btn sub" onclick="decrementCall(${i}, event)" title="Remove a call" aria-label="Remove a call">−</button>
+        <span class="call-count ${calls ? 'has-calls' : 'zero'}">${calls}</span>
+        <button type="button" class="call-btn" onclick="incrementCall(${i}, event)" title="Log a call" aria-label="Log a call">+</button>
+      </span>
+      <span class="lbtn"><button class="load-btn" onclick="event.stopPropagation(); loadLead(${i})">Load →</button></span>
+    `;
+    div.addEventListener('dblclick', () => loadLead(i));
+    list.appendChild(div);
+  });
+
+  panel.classList.add('open');
+  const totalCalls = csvRows.reduce((sum, row) => sum + getCallCount(row), 0);
+  const calledLeads = csvRows.filter(row => getCallCount(row) > 0).length;
+  status.textContent = `${csvRows.length} lead${csvRows.length !== 1 ? 's' : ''} loaded · ${calledLeads} called · ${totalCalls} total call${totalCalls !== 1 ? 's' : ''}`;
+  clr.style.display = 'inline-block';
+  updateLeadsToggle();
+  saveAppState();
+}
+
+// ── Load a lead into the form ──
+function loadLead(i, opts) {
+  const scroll = !opts || opts.scroll !== false;
+  if (activeLeadIdx >= 0 && activeLeadIdx !== i) saveCurrentLeadSession();
+  activeLeadIdx = i;
+  populateLeadFromCsv(i);
+  const row = csvRows[i];
+  if (row) {
+    const key = getLeadKey(row);
+    if (leadSessions[key]?.fields) applyFormState(leadSessions[key].fields);
+  }
+  document.querySelectorAll('.lead-row').forEach(r => {
+    r.classList.toggle('active', parseInt(r.dataset.idx, 10) === i);
+  });
+  if (scroll) {
+    const intake = document.querySelector('.intake');
+    if (intake) { const y = intake.getBoundingClientRect().top + window.scrollY - 140; window.scrollTo({top: y, behavior: 'smooth'}); }
+  }
+  renderCallNotes();
+  saveAppState();
+}
+
+// ── Clear ──
+function clearLeads() {
+  csvHeaders = []; csvRows = []; colMapping = {}; activeLeadIdx = -1;
+  document.getElementById('leadPanel').classList.remove('open');
+  document.getElementById('leadList').innerHTML = '';
+  document.getElementById('csvStatus').textContent = 'No leads loaded — import a CSV to pre-fill client info';
+  document.getElementById('csvClear').style.display = 'none';
+  renderCallNotes();
+  updateLeadsToggle();
+  saveAppState();
+}
+
+// ── Save Call Summary ──
+function saveCall() {
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'});
+  const timeStr = now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+
+  // Grab intake fields
+  function val(id) { const el=document.getElementById(id); return el ? el.value.trim() : ''; }
+  const fname   = val('intake-fname');
+  const lname   = val('intake-lname');
+  const fullName = [fname,lname].filter(Boolean).join(' ') || 'Unknown Lead';
+  const age     = val('intake-age');
+  const dob     = val('intake-dob');
+  const state   = val('intake-state');
+  const occ     = val('intake-occ');
+  const contact = val('intake-contact');
+  const source  = val('intake-source');
+  const goal    = val('intake-goal');
+  const callCount = activeLeadIdx >= 0 && csvRows[activeLeadIdx] ? getCallCount(csvRows[activeLeadIdx]) : 0;
+  const leadNotes = activeLeadIdx >= 0 && csvRows[activeLeadIdx] ? getCallNotes(csvRows[activeLeadIdx]) : [];
+
+  // Gather ALL labeled inputs & textareas from the form (skip intake — already captured above)
+  const sections = [];
+  document.querySelectorAll('.sec').forEach(sec => {
+    const title = sec.querySelector('h2') ? sec.querySelector('h2').textContent.trim() : '';
+    const entries = [];
+    // labeled answer rows
+    sec.querySelectorAll('.ans').forEach(ans => {
+      const lbEl = ans.querySelector('.lb');
+      const inEl = ans.querySelector('input, textarea');
+      if (inEl && inEl.value.trim()) {
+        entries.push(`  [${lbEl ? lbEl.textContent.trim() : 'CLIENT'}] ${inEl.value.trim()}`);
+      }
+    });
+    // capture grids
+    sec.querySelectorAll('.cap .cf, .cgrid .cf').forEach(cf => {
+      const label = cf.querySelector('label') ? cf.querySelector('label').textContent.trim() : '';
+      const inp   = cf.querySelector('input');
+      if (inp && inp.value.trim()) {
+        entries.push(`  ${label}: ${inp.value.trim()}`);
+      }
+    });
+    // illustration table
+    sec.querySelectorAll('.illus td input').forEach(inp => {
+      if (inp.value.trim()) {
+        const row = inp.closest('tr');
+        const rowLabel = row ? (row.cells[0] ? row.cells[0].textContent.trim() : '') : '';
+        entries.push(`  ${rowLabel}: ${inp.value.trim()}`);
+      }
+    });
+    if (title && entries.length) {
+      sections.push(`\n── ${title.toUpperCase()} ──\n${entries.join('\n')}`);
+    }
+  });
+
+  const sep = '═'.repeat(58);
+  const lines = [
+    sep,
+    `  IUL STRATEGY CALL SUMMARY`,
+    `  Paul Gipson · PaulGipson.com · NPN #21670586`,
+    sep,
+    `  Client:   ${fullName}`,
+    `  Date:     ${dateStr} at ${timeStr}`,
+    `  Age:      ${age || '—'}    DOB: ${dob || '—'}`,
+    `  State:    ${state || '—'}`,
+    `  Contact:  ${contact || '—'}`,
+    `  Calls:    ${callCount || '0'}`,
+    ...(leadNotes.length ? [`  Call Notes:`, ...leadNotes.map(n => `    ${formatNoteTime(n.ts)} — ${n.text}`)] : []),
+    `  Source:   ${source || '—'}`,
+    `  Occ:      ${occ || '—'}`,
+    `  Goal:     ${goal || '—'}`,
+    sep,
+    ...sections,
+    `\n${sep}`,
+    `  Saved: ${dateStr} ${timeStr}  |  Paul Gipson · Independent Broker`,
+    sep,
+  ];
+
+  const text = lines.join('\n');
+  const blob = new Blob([text], { type: 'text/plain' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  const safeName = fullName.replace(/[^a-z0-9 ]/gi,'').replace(/\s+/g,'-');
+  const safeDate = dateStr.replace(/\//g,'-');
+  a.href     = url;
+  a.download = `Call-${safeName}-${safeDate}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ── Escape HTML ──
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ── Mapper modal ──
+function openMapper() {
+  const wrap = document.getElementById('mapRows');
+  wrap.innerHTML = '';
+  const opts = csvHeaders.map(h => `<option value="${esc(h)}">${esc(h)}</option>`).join('');
+  for (const field of FIELD_MAP) {
+    const selected = colMapping[field.id] || '';
+    const row = document.createElement('div');
+    row.className = 'map-row';
+    row.innerHTML = `
+      <label>${esc(field.label)}</label>
+      <select data-field="${field.id}">
+        <option value="">(skip)</option>
+        ${csvHeaders.map(h => `<option value="${esc(h)}"${h===selected?' selected':''}>${esc(h)}</option>`).join('')}
+      </select>`;
+    wrap.appendChild(row);
+  }
+  document.getElementById('mapperOverlay').classList.add('open');
+}
+function closeMapper() { document.getElementById('mapperOverlay').classList.remove('open'); }
+function confirmMapping() {
+  colMapping = {};
+  document.querySelectorAll('#mapRows select').forEach(sel => {
+    if (sel.value) colMapping[sel.dataset.field] = sel.value;
+  });
+  closeMapper();
+  renderLeads();
+}
+
+document.getElementById('callNoteInput')?.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); addCallNote(); }
+});
+restoreAppState();
+setupPersistListeners();
+</script>
+</body>
+</html>

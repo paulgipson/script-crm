@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IUL Call Script — Paul Gipson</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap');
+
+  :root {
+    --ink: #0B0B0C;
+    --ink-2: #3A3A38;
+    --ink-3: #7A7A76;
+    --hi: #F2B705;
+    --hi-soft: rgba(242,183,5,.22);
+    --rule: #D8D4CC;
+    --paul: #0B0B0C;
+    --client: #1A4D8F;
+    --note: #2D6E44;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F7F5F0; font-family: 'Archivo', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+
+  .doc { box-sizing: border-box; max-width: 8.5in; margin: 0 auto;
+    background: #fff; padding: 56px clamp(24px, 5vw, 0.85in) 96px;
+    box-shadow: 0 2px 40px rgba(0,0,0,.08); }
+
+  .doc-frame { width: 100%; border-collapse: collapse; }
+  .doc-frame td { padding: 0; }
+  .hdr-space, .ftr-space { display: none; }
+
+  /* ── Header ── */
+  .doc-header { display: flex; align-items: flex-start; justify-content: space-between;
+    padding-bottom: 28px; border-bottom: 3px solid var(--ink); margin-bottom: 36px; }
+  .doc-header .title h1 { font-family: 'Archivo', sans-serif; font-weight: 900;
+    font-size: 32px; letter-spacing: -.02em; margin: 0; color: var(--ink); }
+  .doc-header .title p { margin: 6px 0 0; font-size: 15px; color: var(--ink-3);
+    font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+  .doc-header .brand { text-align: right; }
+  .doc-header .brand .name { font-weight: 800; font-size: 18px; color: var(--ink);
+    letter-spacing: .04em; display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+  .doc-header .brand .name i { width: 8px; height: 8px; background: var(--hi);
+    display: inline-block; transform: rotate(45deg); }
+  .doc-header .brand .url { font-size: 14px; color: var(--ink-3); margin-top: 4px; }
+
+  /* ── Legend ── */
+  .legend { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 32px;
+    padding: 16px 20px; background: #F7F5F0; border-left: 4px solid var(--hi); }
+  .legend .item { display: flex; align-items: center; gap: 8px; font-size: 13px;
+    font-weight: 600; letter-spacing: .04em; }
+  .legend .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── Client Intake ── */
+  .intake { border: 2px solid var(--ink); margin-bottom: 40px; }
+  .intake .intake-head { background: var(--ink); color: #fff; padding: 14px 22px;
+    font-weight: 700; font-size: 14px; letter-spacing: .18em; text-transform: uppercase; }
+  .intake .intake-body { padding: 24px 22px; }
+  .intake-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px 32px; }
+  .intake-grid .field { display: flex; flex-direction: column; gap: 6px; }
+  .intake-grid .field label { font-size: 11px; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--ink-3); }
+  .intake-grid .field .line { border: 0; border-bottom: 1.5px solid var(--ink);
+    font-family: 'Archivo', sans-serif; font-size: 16px; font-weight: 500; color: var(--client);
+    background: transparent; padding: 6px 0; outline: none; width: 100%; }
+  .intake-grid .field .line::placeholder { color: var(--rule); }
+  .intake-notes { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 16px; }
+  .intake-notes label { font-size: 11px; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--ink-3); }
+  .intake-notes textarea { width: 100%; margin-top: 6px; border: 0;
+    border-bottom: 1.5px solid var(--ink); font-family: 'Archivo', sans-serif;
+    font-size: 15px; color: var(--client); background: transparent;
+    resize: none; outline: none; height: 52px; padding: 6px 0; }
+
+  /* ── Section header ── */
+  .section { margin: 44px 0 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+  .section-head .snum { font-family: 'Archivo', sans-serif; font-weight: 900;
+    font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--hi);
+    background: var(--ink); padding: 4px 10px; }
+  .section-head h2 { font-family: 'Archivo', sans-serif; font-weight: 800;
+    font-size: 18px; letter-spacing: -.01em; margin: 0; color: var(--ink); text-transform: uppercase;
+    letter-spacing: .1em; }
+  .section-head .goal { font-size: 13px; color: var(--ink-3); font-weight: 500;
+    margin-left: auto; font-style: italic; }
+  hr.section-rule { border: 0; border-top: 2px solid var(--ink); margin: 0 0 24px; }
+
+  /* ── Script blocks ── */
+  .line-paul { margin: 0 0 16px; display: grid; grid-template-columns: auto 1fr; gap: 14px; }
+  .line-paul .lbl { font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: #fff; background: var(--paul); padding: 3px 8px;
+    white-space: nowrap; height: fit-content; margin-top: 2px; }
+  .line-paul .txt { font-size: 16px; line-height: 1.6; color: var(--ink); font-weight: 400; }
+  .line-paul .txt em { font-family: 'Newsreader', serif; font-style: italic; font-size: 17px; }
+  .line-paul .txt strong { font-weight: 700; }
+
+  /* NEPQ question — highlighted */
+  .line-paul.nepq .lbl { background: var(--hi); color: var(--ink); }
+  .line-paul.nepq .txt { font-weight: 600; font-size: 17px; }
+
+  /* client answer line */
+  .answer { margin: 0 0 20px; display: grid; grid-template-columns: auto 1fr; gap: 14px; }
+  .answer .lbl { font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: #fff; background: var(--client); padding: 3px 8px;
+    white-space: nowrap; height: fit-content; margin-top: 2px; }
+  .answer .write { border: 0; border-bottom: 1.5px solid var(--rule);
+    width: 100%; font-family: 'Archivo', sans-serif; font-size: 15px; color: var(--client);
+    font-weight: 500; background: transparent; padding: 4px 0; outline: none; }
+
+  /* multi-line write area */
+  .write-block { border: 0; border-bottom: 1.5px solid var(--rule); width: 100%;
+    font-family: 'Archivo', sans-serif; font-size: 15px; color: var(--client);
+    font-weight: 500; background: transparent; padding: 4px 0 8px; outline: none;
+    resize: none; height: 68px; margin: 0 0 20px; display: block; }
+
+  /* coach note */
+  .note { margin: 4px 0 20px; display: grid; grid-template-columns: auto 1fr; gap: 14px; }
+  .note .lbl { font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: #fff; background: var(--note); padding: 3px 8px;
+    white-space: nowrap; height: fit-content; margin-top: 2px; }
+  .note .txt { font-size: 14px; line-height: 1.55; color: var(--note); font-style: italic; font-weight: 400; }
+
+  /* data capture box */
+  .capture { background: #F7F5F0; border-left: 3px solid var(--hi); padding: 18px 20px;
+    margin: 12px 0 22px; }
+  .capture .cap-label { font-size: 11px; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--ink-3); margin-bottom: 14px; }
+  .cap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }
+  .cap-grid .cf { display: flex; flex-direction: column; gap: 5px; }
+  .cap-grid .cf label { font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--ink-3); }
+  .cap-grid .cf input { border: 0; border-bottom: 1.5px solid var(--ink);
+    font-family: 'Archivo', sans-serif; font-size: 15px; color: var(--client);
+    font-weight: 500; background: transparent; padding: 5px 0; outline: none; }
+
+  /* checklist */
+  .checklist { list-style: none; padding: 0; margin: 8px 0 20px;
+    display: flex; flex-direction: column; gap: 10px; }
+  .checklist li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px;
+    color: var(--ink); line-height: 1.5; font-weight: 400; }
+  .checklist li input[type=checkbox] { width: 18px; height: 18px; margin-top: 2px;
+    accent-color: var(--ink); flex-shrink: 0; cursor: pointer; }
+  .checklist li.flag { color: #B23A2A; font-weight: 500; }
+  .checklist li.flag input { accent-color: #B23A2A; }
+
+  /* big quote moment */
+  .power { border: 3px solid var(--ink); padding: 22px 28px; margin: 8px 0 22px;
+    background: var(--ink); }
+  .power .txt { font-family: 'Newsreader', serif; font-style: italic; font-size: 26px;
+    line-height: 1.2; color: #fff; margin: 0; }
+  .power .txt em { color: var(--hi); font-weight: 500; }
+
+  /* benefit card */
+  .benefit-row { display: grid; grid-template-columns: auto 1fr; gap: 0;
+    margin: 0 0 12px; border: 2px solid var(--ink); }
+  .benefit-row .bn { background: var(--hi); padding: 14px 18px; font-weight: 900;
+    font-size: 22px; letter-spacing: -.02em; color: var(--ink); display: flex;
+    align-items: center; justify-content: center; min-width: 56px; }
+  .benefit-row .bd { padding: 14px 20px; }
+  .benefit-row .bd h4 { margin: 0 0 4px; font-weight: 800; font-size: 16px; color: var(--ink); }
+  .benefit-row .bd p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+
+  /* illustration table */
+  .illus-table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; }
+  .illus-table th { background: var(--ink); color: #fff; padding: 10px 16px;
+    font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    text-align: left; }
+  .illus-table td { padding: 10px 16px; border-bottom: 1px solid var(--rule);
+    font-size: 15px; color: var(--ink); font-weight: 500; }
+  .illus-table td input { border: 0; border-bottom: 1.5px solid var(--rule);
+    font-family: 'Archivo', sans-serif; font-size: 15px; color: var(--client);
+    font-weight: 600; background: transparent; padding: 2px 0; outline: none; width: 100%; }
+  .illus-table tr.hl td { background: var(--hi); font-weight: 700; }
+  .illus-table tr.hl td input { border-bottom-color: rgba(0,0,0,.2); }
+
+  /* objection block */
+  .objection { border: 2px solid var(--rule); margin: 0 0 16px; }
+  .objection .obj-head { background: var(--rule); padding: 10px 16px;
+    font-weight: 700; font-size: 13px; color: var(--ink-2); letter-spacing: .04em; }
+  .objection .obj-body { padding: 14px 16px; }
+  .objection .obj-body .line-paul { margin-bottom: 0; }
+
+  /* screen-only controls */
+  .screen-only { }
+  .print-btn { display: inline-flex; align-items: center; gap: 10px;
+    background: var(--ink); color: #fff; border: 0; padding: 14px 26px; cursor: pointer;
+    font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px;
+    letter-spacing: .04em; margin-bottom: 32px; }
+  .print-btn:hover { background: #2A2A2A; }
+
+  @page { size: letter; margin: 0; }
+  @media print {
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { margin: 0; padding: 0; background: #fff; }
+    .doc { max-width: none !important; margin: 0 !important;
+      padding: 0 0.75in !important; box-shadow: none !important; }
+    .hdr-space, .ftr-space { display: table-cell; height: 0.65in; }
+    .screen-only { display: none !important; }
+    h2, h3, h4 { break-after: avoid; }
+    .benefit-row, .objection, .power, .capture, .intake, .section { break-inside: avoid; }
+    p, li { orphans: 3; widows: 3; }
+  }
+</style>
+</head>
+<body>
+<main class="doc">
+
+  <!-- Print button (screen only) -->
+  <div class="screen-only" style="text-align:right; margin-bottom:24px;">
+    <button class="print-btn" onclick="window.print()">⎙ Print / Save PDF</button>
+  </div>
+
+  <table class="doc-frame" role="presentation">
+    <thead><tr><td class="hdr-space"></td></tr></thead>
+    <tbody><tr><td>
+
+      <!-- ── HEADER ── -->
+      <div class="doc-header">
+        <div class="title">
+          <h1>IUL Strategy Call Script</h1>
+          <p>Paul Gipson · Independent Insurance Broker · NPN #21670586</p>
+        </div>
+        <div class="brand">
+          <div class="name"><i></i>PAUL GIPSON</div>
+          <div class="url">PaulGipson.com</div>
+        </div>
+      </div>
+
+      <!-- ── LEGEND ── -->
+      <div class="legend">
+        <div class="item"><span class="dot" style="background:var(--paul)"></span>Your script (say this)</div>
+        <div class="item"><span class="dot" style="background:var(--hi)"></span>NEPQ question (pause &amp; listen)</div>
+        <div class="item"><span class="dot" style="background:var(--client)"></span>Client answer (write it down)</div>
+        <div class="item"><span class="dot" style="background:var(--note)"></span>Coach note (for your eyes only)</div>
+      </div>
+
+      <!-- ══════════════════════════════════════════
+           CLIENT INTAKE
+      ══════════════════════════════════════════ -->
+      <div class="intake">
+        <div class="intake-head">Client Intake — Fill Before or During the Call</div>
+        <div class="intake-body">
+          <div class="intake-grid">
+            <div class="field"><label>First Name</label><input class="line" placeholder=""></div>
+            <div class="field"><label>Last Name</label><input class="line" placeholder=""></div>
+            <div class="field"><label>Date of Call</label><input class="line" placeholder=""></div>
+            <div class="field"><label>Age</label><input class="line" placeholder=""></div>
+            <div class="field"><label>State</label><input class="line" placeholder=""></div>
+            <div class="field"><label>Phone / Email</label><input class="line" placeholder=""></div>
+            <div class="field"><label>Occupation</label><input class="line" placeholder=""></div>
+            <div class="field"><label>Marital Status</label><input class="line" placeholder=""></div>
+            <div class="field"><label>Kids / Dependents</label><input class="line" placeholder=""></div>
+            <div class="field"><label>Household Income</label><input class="line" placeholder="$"></div>
+            <div class="field"><label>How They Found You</label><input class="line" placeholder=""></div>
+            <div class="field"><label>Referred By</label><input class="line" placeholder=""></div>
+          </div>
+          <div class="intake-notes">
+            <label>Initial Notes / Why They Reached Out</label>
+            <textarea placeholder="Write anything they said before the call started…"></textarea>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           SECTION 1 — OPEN
+      ══════════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-head">
+          <span class="snum">01</span>
+          <h2>Open &amp; Connect</h2>
+          <span class="goal">Goal: warm up, set the agenda, get permission</span>
+        </div>
+        <hr class="section-rule">
+
+        <div class="line-paul">
+          <span class="lbl">PAUL</span>
+          <span class="txt">Hey <em>[First Name]</em>, this is Paul Gipson — thanks so much for jumping on the call with me today. I really appreciate you taking the time. How are you doing?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <input class="write" placeholder="…">
+        </div>
+
+        <div class="line-paul">
+          <span class="lbl">PAUL</span>
+          <span class="txt">That's great. So just so you know how I like to run these calls — I'm going to ask you a few questions, learn a little about where you're at, share what I do, and if it looks like a good fit we'll talk about next steps. Sound fair?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <input class="write" placeholder="Yes / No / …">
+        </div>
+
+        <div class="note">
+          <span class="lbl">NOTE</span>
+          <span class="txt">Get a "yes" here before moving on. If they hesitate, just say: <em>"Perfect — this should only take about 20–25 minutes and I promise to respect your time."</em></span>
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           SECTION 2 — SITUATION (NEPQ)
+      ══════════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-head">
+          <span class="snum">02</span>
+          <h2>Situation Questions</h2>
+          <span class="goal">Goal: understand where they are now</span>
+        </div>
+        <hr class="section-rule">
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">So tell me — what's going on right now for you financially? What made you want to get on a call today?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <textarea class="write-block" placeholder="Listen fully. Write key phrases here…"></textarea>
+        </div>
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">Got it. Do you have any life insurance in place right now — either through work or something you own personally?</span>
+        </div>
+
+        <div class="capture">
+          <div class="cap-label">Capture — Current Coverage</div>
+          <div class="cap-grid">
+            <div class="cf"><label>Has work coverage?</label><input placeholder="Yes / No / Unsure"></div>
+            <div class="cf"><label>Coverage amount</label><input placeholder="$"></div>
+            <div class="cf"><label>Has personal policy?</label><input placeholder="Yes / No"></div>
+            <div class="cf"><label>Type (term / whole / IUL)</label><input placeholder=""></div>
+          </div>
+        </div>
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">And outside of that — are you saving for retirement anywhere? 401(k), IRA, anything like that?</span>
+        </div>
+
+        <div class="capture">
+          <div class="cap-label">Capture — Savings &amp; Retirement</div>
+          <div class="cap-grid">
+            <div class="cf"><label>401(k) / Employer plan</label><input placeholder="Yes / No / Amount $"></div>
+            <div class="cf"><label>IRA (Roth or Trad.)</label><input placeholder="Yes / No / Amount $"></div>
+            <div class="cf"><label>Other savings / investments</label><input placeholder=""></div>
+            <div class="cf"><label>Monthly savings amount</label><input placeholder="$"></div>
+          </div>
+        </div>
+
+        <div class="note">
+          <span class="lbl">NOTE</span>
+          <span class="txt">Never tell them to stop contributing to a 401(k) with an employer match. Always say: <em>"If your employer is matching — keep that. Never give up free money. We build around it."</em></span>
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           SECTION 3 — PROBLEM AWARENESS (NEPQ)
+      ══════════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-head">
+          <span class="snum">03</span>
+          <h2>Problem Awareness</h2>
+          <span class="goal">Goal: help them name the gap themselves</span>
+        </div>
+        <hr class="section-rule">
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">Let me ask you something — if something happened to you tomorrow, unexpectedly… would your family be okay financially?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <textarea class="write-block" placeholder="Write their answer — note any hesitation, worry, or confidence…"></textarea>
+        </div>
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">How long do you think they could realistically get by — without your income coming in?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <input class="write" placeholder="Days / weeks / months / years…">
+        </div>
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">And when you think about retirement — what does that actually look like for you? Do you have a clear picture of where the money comes from?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <textarea class="write-block" placeholder="Their retirement picture…"></textarea>
+        </div>
+
+        <div class="note">
+          <span class="lbl">NOTE</span>
+          <span class="txt">Don't rush. Silence after these questions is good — they're processing. Let them fill the gap, not you. The more they talk, the more they convince themselves.</span>
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           SECTION 4 — CONSEQUENCE QUESTIONS (NEPQ)
+      ══════════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-head">
+          <span class="snum">04</span>
+          <h2>Consequence Questions</h2>
+          <span class="goal">Goal: make the cost of inaction real</span>
+        </div>
+        <hr class="section-rule">
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">So if nothing changes over the next five years — where do you think you'll be?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <textarea class="write-block" placeholder="Their answer…"></textarea>
+        </div>
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">How would that feel — to get ten or fifteen years closer to retirement and still not have a solid plan in place?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <textarea class="write-block" placeholder="Emotional language they use — write it verbatim…"></textarea>
+        </div>
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">And what about the people depending on you — what happens to them if you can't work, or you're not around?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <textarea class="write-block" placeholder="Names, situations — write what they say…"></textarea>
+        </div>
+
+        <div class="note">
+          <span class="lbl">NOTE</span>
+          <span class="txt">This section surfaces pain. Don't soften it for them. Let them sit in the answer. Your only job here is to listen and reflect back: <em>"So what I'm hearing is… [repeat their words back]… is that right?"</em></span>
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           SECTION 5 — THE TRANSITION
+      ══════════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-head">
+          <span class="snum">05</span>
+          <h2>The Transition</h2>
+          <span class="goal">Goal: pivot from problem to solution with permission</span>
+        </div>
+        <hr class="section-rule">
+
+        <div class="line-paul">
+          <span class="lbl">PAUL</span>
+          <span class="txt">Yeah. I hear that a lot — and honestly, that's not a you problem. Nobody teaches this stuff. Not in school, not at work. Most financial advisors don't even go here. So it makes complete sense that you're in this spot.</span>
+        </div>
+
+        <div class="line-paul">
+          <span class="lbl">PAUL</span>
+          <span class="txt">Can I show you what I've put together for a lot of people in exactly your situation?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <input class="write" placeholder="Yes / Sure / Go ahead…">
+        </div>
+
+        <div class="note">
+          <span class="lbl">NOTE</span>
+          <span class="txt">Always get a "yes" before moving into education. It shifts the dynamic — they invited you in.</span>
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           SECTION 6 — EDUCATION (THE IUL)
+      ══════════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-head">
+          <span class="snum">06</span>
+          <h2>Education — The IUL</h2>
+          <span class="goal">Goal: teach the three benefits simply and memorably</span>
+        </div>
+        <hr class="section-rule">
+
+        <div class="line-paul">
+          <span class="lbl">PAUL</span>
+          <span class="txt">So what I specialize in is something called an Indexed Universal Life policy — an IUL. It's a permanent life insurance contract that does three jobs at the same time.</span>
+        </div>
+
+        <div class="benefit-row">
+          <span class="bn">01</span>
+          <div class="bd">
+            <h4>A permanent death benefit — from day one</h4>
+            <p>Your family gets a tax-free check, not a bill. It doesn't expire. It doesn't go away when you change jobs. It's yours for life.</p>
+          </div>
+        </div>
+
+        <div class="benefit-row">
+          <span class="bn">02</span>
+          <div class="bd">
+            <h4>Living benefits — money you can access while you're alive</h4>
+            <p>Terminal illness. Chronic condition. Critical illness. Serious injury. You can reach the benefit when you need it most — not just when you're gone.</p>
+          </div>
+        </div>
+
+        <div class="benefit-row">
+          <span class="bn">03</span>
+          <div class="bd">
+            <h4>Cash value that grows — and comes out tax-free</h4>
+            <p>It's linked to a market index — it participates in the upside. But there's a floor. In a down year, your cash value holds steady. You don't lose a thing.</p>
+          </div>
+        </div>
+
+        <div class="power">
+          <p class="txt">"You make sure they get a <em>check</em> — not a bill. And the whole time, your money is building quietly in the background."</p>
+        </div>
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">Does that make sense so far? Is there any of those three that stands out as most important to you right now?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <input class="write" placeholder="Which benefit resonates most…">
+        </div>
+
+        <div class="note">
+          <span class="lbl">NOTE</span>
+          <span class="txt">Their answer tells you how to frame the illustration. Family person → lean into benefit 1. Health worry → benefit 2. Retirement focus → benefit 3. <strong>Lead with their priority.</strong></span>
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           SECTION 7 — QUALIFICATION
+      ══════════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-head">
+          <span class="snum">07</span>
+          <h2>Qualification</h2>
+          <span class="goal">Goal: pre-screen health &amp; income before building illustration</span>
+        </div>
+        <hr class="section-rule">
+
+        <div class="line-paul">
+          <span class="lbl">PAUL</span>
+          <span class="txt">So here's the thing about this — you don't just buy it. You qualify for it. Carriers look at three things: your health, your record, and your income. I just want to ask a few quick yes/no questions so I know what I'm working with before I build anything.</span>
+        </div>
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">Health — are you currently on any prescription medications, or have you had any major health events in the past five to ten years? Things like heart issues, cancer, diabetes, stroke?</span>
+        </div>
+
+        <ul class="checklist">
+          <li><input type="checkbox"> No major health issues / medications</li>
+          <li><input type="checkbox"> On prescriptions (note below)</li>
+          <li class="flag"><input type="checkbox"> Major event in past 5 years (note below)</li>
+          <li class="flag"><input type="checkbox"> Currently in treatment</li>
+        </ul>
+
+        <div class="capture">
+          <div class="cap-label">Health Notes</div>
+          <div class="cap-grid">
+            <div class="cf"><label>Height / Weight</label><input placeholder="5'10&quot; / 185 lbs"></div>
+            <div class="cf"><label>Tobacco / Nicotine use</label><input placeholder="Yes / No / Quit (year)"></div>
+            <div class="cf"><label>Medications</label><input placeholder=""></div>
+            <div class="cf"><label>Conditions / History</label><input placeholder=""></div>
+          </div>
+        </div>
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">Any DUIs or reckless driving in the past five years, or any felonies in the past ten?</span>
+        </div>
+
+        <ul class="checklist">
+          <li><input type="checkbox"> Clean record</li>
+          <li class="flag"><input type="checkbox"> DUI / reckless (note year)</li>
+          <li class="flag"><input type="checkbox"> Felony (note year)</li>
+        </ul>
+
+        <div class="note">
+          <span class="lbl">NOTE</span>
+          <span class="txt">Even if something complicates approval, there's almost always a carrier with an option. Don't dismiss anyone. Say: <em>"That's not a dealbreaker — I work with several carriers and I'll find the best fit for your situation."</em></span>
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           SECTION 8 — BUDGET & ILLUSTRATION
+      ══════════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-head">
+          <span class="snum">08</span>
+          <h2>Budget &amp; Illustration</h2>
+          <span class="goal">Goal: anchor a comfortable monthly number and build the illustration</span>
+        </div>
+        <hr class="section-rule">
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">Now — if this all made sense and the numbers looked right, what's a comfortable monthly amount for you? Something that won't stress the budget, but you'd feel good about putting to work?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <input class="write" placeholder="$ per month">
+        </div>
+
+        <div class="note">
+          <span class="lbl">NOTE</span>
+          <span class="txt">Don't suggest a number first. Let them anchor it. If they push back and ask what's typical, say: <em>"It really depends — most people I work with are somewhere between $200 and $800 a month. What feels right in your world?"</em></span>
+        </div>
+
+        <div class="line-paul">
+          <span class="lbl">PAUL</span>
+          <span class="txt">Great. Let me pull together an illustration based on that. I'm going to build it conservatively — I'd rather underpromise and have the carrier overdeliver than the other way around.</span>
+        </div>
+
+        <div class="illus-table">
+          <thead>
+            <tr><th>Line Item</th><th>Their Numbers</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr class="hl">
+              <td>Monthly Contribution</td>
+              <td><input placeholder="$"></td>
+              <td><input placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Death Benefit</td>
+              <td><input placeholder="$"></td>
+              <td><input placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Illustrated Rate</td>
+              <td><input placeholder="% (conservative)"></td>
+              <td><input placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Living Benefits Riders</td>
+              <td><input placeholder="Terminal / Chronic / Critical / Injury"></td>
+              <td><input placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Cash Value — Year 10</td>
+              <td><input placeholder="$"></td>
+              <td><input placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Cash Value — Year 15</td>
+              <td><input placeholder="$"></td>
+              <td><input placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Cash Value — Year 20</td>
+              <td><input placeholder="$"></td>
+              <td><input placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Carrier</td>
+              <td><input placeholder=""></td>
+              <td><input placeholder=""></td>
+            </tr>
+          </tbody>
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           SECTION 9 — REVIEW & COMMITMENT (NEPQ)
+      ══════════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-head">
+          <span class="snum">09</span>
+          <h2>Illustration Review &amp; Commitment</h2>
+          <span class="goal">Goal: walk the numbers together and get a decision</span>
+        </div>
+        <hr class="section-rule">
+
+        <div class="line-paul">
+          <span class="lbl">PAUL</span>
+          <span class="txt">Okay — so let me walk you through what I built. [Walk through illustration.] The key things I want you to see are: what happens on day one for your family, what the living benefit access looks like, and where your cash value is building to at year 10, 15, and 20.</span>
+        </div>
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">Looking at that — does this look like something that would solve what we talked about earlier?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <textarea class="write-block" placeholder="Their reaction to the illustration…"></textarea>
+        </div>
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">And on a scale of one to ten — how important is it to you that you get something like this in place this year?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <input class="write" placeholder="Number + reason…">
+        </div>
+
+        <div class="note">
+          <span class="lbl">NOTE</span>
+          <span class="txt">If they say 7 or higher, ask: <em>"What would make it a 10?"</em> — that surfaces any hidden objection before you ask to move forward.</span>
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           SECTION 10 — OBJECTION HANDLING
+      ══════════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-head">
+          <span class="snum">10</span>
+          <h2>Common Objections</h2>
+          <span class="goal">Goal: address and redirect — don't argue</span>
+        </div>
+        <hr class="section-rule">
+
+        <div class="objection">
+          <div class="obj-head">Objection: "I need to think about it."</div>
+          <div class="obj-body">
+            <div class="line-paul"><span class="lbl">PAUL</span><span class="txt">That's completely fair. Can I ask — is there a specific part you're unsure about, or is it more about the timing?</span></div>
+          </div>
+        </div>
+
+        <div class="objection">
+          <div class="obj-head">Objection: "I need to talk to my spouse."</div>
+          <div class="obj-body">
+            <div class="line-paul"><span class="lbl">PAUL</span><span class="txt">Of course — this is a family decision. Can we get them on a quick call together this week? I want to make sure they have the same picture you do.</span></div>
+          </div>
+        </div>
+
+        <div class="objection">
+          <div class="obj-head">Objection: "I can't afford it right now."</div>
+          <div class="obj-body">
+            <div class="line-paul"><span class="lbl">PAUL</span><span class="txt">I hear you. What if we designed it around a smaller number — even $150 or $200 a month — and built it up over time? Locking in your health rating today is the most valuable thing, even at a lower amount.</span></div>
+          </div>
+        </div>
+
+        <div class="objection">
+          <div class="obj-head">Objection: "I already have life insurance through work."</div>
+          <div class="obj-body">
+            <div class="line-paul"><span class="lbl">PAUL</span><span class="txt">That's great — and I'd never tell you to drop it. But think of it like a company car. The day you leave that job, you hand it back. What you own personally goes with you everywhere, forever. These work side by side.</span></div>
+          </div>
+        </div>
+
+        <div class="objection">
+          <div class="obj-head">Objection: "This sounds too good to be true."</div>
+          <div class="obj-body">
+            <div class="line-paul"><span class="lbl">PAUL</span><span class="txt">That's a fair thought — and I respect the skepticism. This isn't a magic product. There are costs inside the policy. It's not a get-rich scheme. What it is is a guaranteed floor, a tax advantage, and a death benefit all in one contract. I'll show you every line — nothing hidden.</span></div>
+          </div>
+        </div>
+
+        <div class="capture">
+          <div class="cap-label">Objection(s) Raised This Call</div>
+          <div class="cap-grid">
+            <div class="cf"><label>Objection 1</label><input placeholder=""></div>
+            <div class="cf"><label>How resolved</label><input placeholder=""></div>
+            <div class="cf"><label>Objection 2</label><input placeholder=""></div>
+            <div class="cf"><label>How resolved</label><input placeholder=""></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           SECTION 11 — CLOSE
+      ══════════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-head">
+          <span class="snum">11</span>
+          <h2>The Close</h2>
+          <span class="goal">Goal: move forward — application or next scheduled call</span>
+        </div>
+        <hr class="section-rule">
+
+        <div class="line-paul">
+          <span class="lbl">PAUL</span>
+          <span class="txt">Here's what I want you to walk away knowing: you don't buy this — you qualify for it. And the best rate you'll ever get is based on your age and health right now. Both of those go in one direction over time.</span>
+        </div>
+
+        <div class="power">
+          <p class="txt">"The best time to do this was yesterday. The second best time is right now."</p>
+        </div>
+
+        <div class="line-paul nepq">
+          <span class="lbl">NEPQ</span>
+          <span class="txt">Based on everything we've talked about today — does this look like the right move for you and your family?</span>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">CLIENT</span>
+          <textarea class="write-block" placeholder="Their answer…"></textarea>
+        </div>
+
+        <div class="line-paul">
+          <span class="lbl">PAUL</span>
+          <span class="txt"><strong>If YES →</strong> Great. Here's what happens next — I'll send you the application link right now. It takes about ten minutes online. Once that's submitted, we'll get your health review started and I'll have a policy offer back to you within a few days. Ready to do that now?</span>
+        </div>
+
+        <div class="line-paul">
+          <span class="lbl">PAUL</span>
+          <span class="txt"><strong>If NOT YET →</strong> That's completely fine. I'll send you the illustration by email so you can look it over. What I'd ask is — let's schedule a 15-minute follow-up for [day] to answer any questions that come up. Does [time] work for you?</span>
+        </div>
+
+        <div class="capture">
+          <div class="cap-label">Call Outcome</div>
+          <div class="cap-grid">
+            <div class="cf"><label>Decision</label><input placeholder="Applied / Follow-up / Not interested"></div>
+            <div class="cf"><label>Follow-up Date &amp; Time</label><input placeholder=""></div>
+            <div class="cf"><label>Application Sent?</label><input placeholder="Yes / No"></div>
+            <div class="cf"><label>Carrier Selected</label><input placeholder=""></div>
+            <div class="cf"><label>Illustration Sent?</label><input placeholder="Yes / No"></div>
+            <div class="cf"><label>Next Action</label><input placeholder=""></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           SECTION 12 — CLOSE & STUCK WITH ME
+      ══════════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-head">
+          <span class="snum">12</span>
+          <h2>The Close — Long-Term Relationship</h2>
+          <span class="goal">Goal: plant the "advisor for life" seed before hanging up</span>
+        </div>
+        <hr class="section-rule">
+
+        <div class="line-paul">
+          <span class="lbl">PAUL</span>
+          <span class="txt">One last thing before we hang up — save my number. I'm not a one-and-done broker. Once we set this up, I'm your insurance guy. For life. Policy reviews, questions, referrals, changes — you call me directly. You're stuck with me.</span>
+        </div>
+
+        <div class="line-paul">
+          <span class="lbl">PAUL</span>
+          <span class="txt">Seriously though — thank you for your time today. I really appreciate it. You can reach me anytime at <strong>PaulGipson.com</strong> or just reply to my email. Talk soon.</span>
+        </div>
+
+        <div class="note">
+          <span class="lbl">NOTE</span>
+          <span class="txt">Even if they didn't buy today — send a personal follow-up text or email within one hour of hanging up. Reiterate one thing they said that was important to them. Personal touches close deals.</span>
+        </div>
+
+        <!-- Final notes -->
+        <div class="intake" style="margin-top:32px;">
+          <div class="intake-head">Post-Call Notes</div>
+          <div class="intake-body">
+            <div class="intake-notes" style="border-top:0; padding-top:0;">
+              <label>Notes &amp; Follow-Up Actions</label>
+              <textarea style="height:100px;" placeholder="What was said, what was felt, what needs to happen next…"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- footer -->
+      <div style="margin-top:56px; padding-top:20px; border-top:2px solid var(--ink);
+        display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:12px;">
+        <span style="font-weight:800; font-size:15px; letter-spacing:.04em;">PAUL GIPSON · Independent Insurance Broker</span>
+        <span style="font-size:13px; color:var(--ink-3);">PaulGipson.com · NPN #21670586 · Licensed in CA · IA · KS · MD · MI · OH · SC · TX · VA · WV</span>
+      </div>
+      <p style="font-size:12px; color:var(--ink-3); margin-top:12px; line-height:1.6;">
+        Insurance products are subject to underwriting approval and vary by carrier and state. Guarantees rely on the claims-paying ability of the issuing insurer. This script is for educational and informational purposes only — not financial, tax, or legal advice.
+      </p>
+
+    </td></tr></tbody>
+    <tfoot><tr><td class="ftr-space"></td></tr></tfoot>
+  </table>
+</main>
+</body>
+</html>

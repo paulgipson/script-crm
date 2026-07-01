@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IUL Made Simple — Paul Gipson</title>
+<link rel="stylesheet" href="truckers.css">
+<style>
+/* ── broad-audience overrides ── */
+/* slightly warmer, more open layout */
+.ask .after{
+  margin-top:40px;
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:26px;
+  line-height:1.5;
+  color:var(--ink-2);
+  max-width:46ch;
+}
+.fact-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0;
+  margin-top:60px;
+}
+.fact-row .fc{
+  padding:0 44px;
+}
+.fact-row .fc:first-child{ padding-left:0; }
+.fact-row .fc:last-child{ padding-right:0; }
+.fact-row .fc + .fc{ border-left:3px solid var(--ink); }
+.fact-row .fc .label-sm{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:16px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  margin:0 0 14px;
+}
+.fact-row .fc h3{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:36px;
+  line-height:1.05;
+  letter-spacing:-.02em;
+  margin:0 0 12px;
+  color:var(--ink);
+}
+.fact-row .fc h3 em{
+  font-family:var(--font-emph);
+  font-style:italic;
+  font-weight:500;
+}
+.fact-row .fc p{
+  font-size:21px;
+  line-height:1.5;
+  color:var(--ink-2);
+  margin:0;
+  font-weight:400;
+}
+/* tax callout bar */
+.taxbar{
+  display:flex;
+  align-items:center;
+  gap:0;
+  margin-top:58px;
+  border:3px solid var(--ink);
+  width:fit-content;
+}
+.taxbar .tc{
+  padding:24px 38px;
+  font-family:var(--font-display);
+  font-size:22px;
+  font-weight:700;
+  color:var(--ink);
+}
+.taxbar .tc + .tc{ border-left:3px solid var(--ink); }
+.taxbar .tc b{ display:block; font-size:36px; font-weight:900; letter-spacing:-.02em; color:var(--ink); }
+.taxbar .tc.bad b{ color:#B23A2A; }
+.taxbar .tc.good b{ color:#1A7A4A; }
+.taxbar .tc.good{ background:var(--hi); }
+/* portrait + credentials */
+.creds{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  margin-top:36px;
+}
+.creds .cr{
+  display:flex;
+  align-items:baseline;
+  gap:20px;
+  padding:22px 0;
+  border-top:2px solid var(--ink);
+}
+.creds .cr:last-child{ border-bottom:2px solid var(--ink); }
+.creds .cr .cn{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:48px;
+  letter-spacing:-.03em;
+  color:var(--hi);
+  min-width:1.8ch;
+  line-height:1;
+}
+.creds .cr .ct{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:26px;
+  color:var(--ink);
+  line-height:1.2;
+}
+.creds .cr .ct span{
+  display:block;
+  font-weight:400;
+  font-size:19px;
+  color:var(--ink-2);
+  margin-top:4px;
+}
+/* market compare */
+.compare{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  margin-top:54px;
+  border:3px solid var(--ink);
+}
+.compare .side{
+  padding:38px 44px;
+}
+.compare .side + .side{ border-left:3px solid var(--ink); }
+.compare .side.good{ background:var(--hi); }
+.compare .side .sh{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:16px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ink-2);
+  margin:0 0 16px;
+}
+.compare .side.good .sh{ color:#1A1400; }
+.compare .side h3{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:56px;
+  line-height:1.0;
+  letter-spacing:-.03em;
+  margin:0 0 14px;
+  color:var(--ink);
+}
+.compare .side h3 em{
+  font-family:var(--font-emph);
+  font-style:italic;
+  font-weight:500;
+}
+.compare .side p{
+  font-size:22px;
+  line-height:1.45;
+  color:var(--ink-2);
+  font-weight:400;
+  margin:0;
+}
+.compare .side.good p{ color:#3A2A00; }
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- ░░ 01 · COVER ░░ -->
+  <section class="cover" data-label="Cover" data-dur="7000">
+    <p class="lock anim" style="--d:0s"><i></i>A personal message from Paul Gipson</p>
+    <h1 class="anim" style="--d:.14s">I want to show you something<br>most people <em>never learn.</em></h1>
+    <p class="sub anim" style="--d:.36s">Give me six minutes. This could be the most important thing you hear this year.</p>
+    <div class="by anim" style="--d:.52s"><span class="ln"></span>Paul Gipson · PaulGipson.com</div>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <div class="pageno"><b>01</b> / 18</div>
+  </section>
+
+  <!-- ░░ 02 · WHO I AM ░░ -->
+  <section data-label="Who I am" data-dur="8500">
+    <p class="kick">First — who you're talking to</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <div class="split">
+      <div class="stack">
+        <h2 class="mid anim" style="--d:0s">I'm an independent broker.<br>I work for <em>you.</em></h2>
+        <p class="lede anim" style="--d:.2s">I don't work for any single insurance company. I shop <strong>all of them</strong> — and I build the plan that fits your life, your budget, and your family. Not my quota.</p>
+        <div class="creds anim" style="--d:.35s">
+          <div class="cr"><span class="cn">8+</span><span class="ct">Years in the industry<span>Helping families protect what matters most</span></span></div>
+          <div class="cr"><span class="cn">10</span><span class="ct">States licensed<span>CA · IA · KS · MD · MI · OH · SC · TX · VA · WV</span></span></div>
+        </div>
+      </div>
+      <div class="portrait anim" style="--d:.24s">
+        <img src="uploads/paul-gipson.webp" alt="Paul Gipson" style="width:100%; height:600px; object-fit:cover; object-position:top center; display:block;">
+        <div class="stamp"><b>Independent · Licensed · Verified</b>NPN #21670586</div>
+      </div>
+    </div>
+    <div class="pageno"><b>02</b> / 18</div>
+  </section>
+
+  <!-- ░░ 03 · NEPQ OPENER ░░ -->
+  <section class="ask" data-label="Question · is your family okay" data-dur="7000">
+    <p class="tag anim" style="--d:0s">Let me ask you something honest</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h1 class="anim" style="--d:.14s">If something happened to you tomorrow —<br>would your family <em>be okay?</em></h1>
+    <p class="ask after anim" style="--d:.5s">Most people pause at that question. That pause is exactly why this exists.</p>
+    <div class="pageno"><b>03</b> / 18</div>
+  </section>
+
+  <!-- ░░ 04 · THE PROBLEM ░░ -->
+  <section data-label="The problem" data-dur="8000">
+    <p class="kick">Here's what's happening every single day</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h2 class="mid anim" style="--d:0s">Good people. Hard workers.<br><span class="mark" style="--ds:.52s">No real plan.</span></h2>
+    <p class="lede anim" style="--d:.24s">They're saving. They're trying. But they're <strong>one bad break away</strong> from wiping it all out. A health scare. A layoff. A market crash. <strong>And no safety net.</strong></p>
+    <div class="pageno"><b>04</b> / 18</div>
+  </section>
+
+  <!-- ░░ 05 · NOT YOUR FAULT ░░ -->
+  <section class="hero" data-label="Not your fault" data-dur="7000">
+    <p class="kick">Here's the truth</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h1 class="anim" style="--d:0s">Nobody <em>taught</em> us this.</h1>
+    <p class="after anim" style="--d:.42s">Not in school. Not at work. The banks didn't tell you. Most financial advisors don't know it either. <b>That's not your fault.</b> But now you can change it.</p>
+    <div class="pageno"><b>05</b> / 18</div>
+  </section>
+
+  <!-- ░░ 06 · THE GAP ░░ -->
+  <section data-label="The 401k gap" data-dur="8500">
+    <p class="kick">The plan most people are using</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h2 class="mid anim" style="--d:0s">The 401(k) was never designed<br>to be <em>your whole plan.</em></h2>
+    <div class="fact-row">
+      <div class="fc anim" style="--d:.18s"><p class="label-sm">Problem one</p><h3>Market <em>risk</em></h3><p>When the market drops, your savings drop with it. Years of work — wiped out in months.</p></div>
+      <div class="fc anim" style="--d:.3s"><p class="label-sm">Problem two</p><h3>Taxed on <em>the way out</em></h3><p>You save it today. You pay taxes when you need it. The IRS gets a cut of everything you worked for.</p></div>
+      <div class="fc anim" style="--d:.42s"><p class="label-sm">Problem three</p><h3>No <em>protection</em></h3><p>If you die or get seriously sick, a 401(k) won't replace your income. Your family is exposed.</p></div>
+    </div>
+    <div class="pageno"><b>06</b> / 18</div>
+  </section>
+
+  <!-- ░░ 07 · NEPQ CONSEQUENCE ░░ -->
+  <section class="ask" data-label="Question · cost of waiting" data-dur="7000">
+    <p class="tag anim" style="--d:0s">And here's the part that costs you</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h1 class="anim" style="--d:.14s">Every year you wait,<br>this plan costs you <em>more.</em></h1>
+    <p class="ask after anim" style="--d:.5s">Age and health decide your rate. Both go in one direction. The best time to start was yesterday. The second best time is right now.</p>
+    <div class="pageno"><b>07</b> / 18</div>
+  </section>
+
+  <!-- ░░ 08 · THE SOLUTION ░░ -->
+  <section data-label="The solution" data-dur="8000">
+    <p class="kick">So here's what works</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h2 class="mid anim" style="--d:0s">After years of working with families,<br>one plan keeps coming out <em>on top.</em></h2>
+    <div class="fact-row">
+      <div class="fc anim" style="--d:.18s"><p class="label-sm">Job one</p><h3>Protect your <em>family</em></h3><p>From day one. No matter what happens to you.</p></div>
+      <div class="fc anim" style="--d:.3s"><p class="label-sm">Job two</p><h3>Pay <em>you</em> later</h3><p>Real cash value you can access — tax-free.</p></div>
+      <div class="fc anim" style="--d:.42s"><p class="label-sm">Job three</p><h3>Grow <em>safely</em></h3><p>Tied to the market's upside. Protected from the downside.</p></div>
+    </div>
+    <div class="pageno"><b>08</b> / 18</div>
+  </section>
+
+  <!-- ░░ 09 · WHAT IT IS ░░ -->
+  <section data-label="What it is" data-dur="7500">
+    <p class="kick">What it is — simply</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h2 class="mid anim" style="--d:0s">It's life insurance that<br>also <em>builds your wealth.</em></h2>
+    <p class="lede anim" style="--d:.22s; line-height:1.6;">It's called an Indexed Universal Life policy — an IUL. <strong>Permanent protection</strong> for your family. A growing cash account you own and control for life.</p>
+    <p class="note">An IUL is not an investment. Cash value is not market-invested. Carriers use index-based crediting subject to caps &amp; floors.</p>
+    <div class="pageno"><b>09</b> / 18</div>
+  </section>
+
+  <!-- ░░ 10 · BENEFIT 1 · CHECK NOT BILL ░░ -->
+  <section class="hero" data-label="Power · check not a bill" data-dur="6500">
+    <p class="kick">Benefit one — protection</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h1 class="anim" style="--d:0s; line-height:1.04;">You make sure they get<br>a <em>check.</em><br><span class="q">Not a bill.</span></h1>
+    <p class="after anim" style="--d:.42s">From day one, your family is covered. Tax-free. Guaranteed. <b>That's the promise this plan makes — and it keeps it.</b></p>
+    <div class="pageno"><b>10</b> / 18</div>
+  </section>
+
+  <!-- ░░ 11 · BENEFIT 2 · LIVING BENEFITS ░░ -->
+  <section data-label="Living benefits" data-dur="8000">
+    <p class="kick">Benefit two — this one surprises people</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h2 class="mid anim" style="--d:0s">You can use this money<br><span class="mark" style="--ds:.52s">while you're still alive.</span></h2>
+    <p class="lede anim" style="--d:.24s">A terminal diagnosis. A chronic condition. A critical illness. A serious injury. <strong>You can access the benefit when you need it most</strong> — not just when you're gone.</p>
+    <p class="lede anim" style="--d:.38s; margin-top:22px; font-size:24px;">Most people have no idea this exists. Now you do.</p>
+    <p class="note">Living-benefit riders vary by carrier and state. Accessing benefits reduces the policy value and death benefit.</p>
+    <div class="pageno"><b>11</b> / 18</div>
+  </section>
+
+  <!-- ░░ 12 · BENEFIT 3 · MARKET FLOOR ░░ -->
+  <section data-label="Market floor" data-dur="8500">
+    <p class="kick">Benefit three — the one that changes everything</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h2 class="mid anim" style="--d:0s">Your money grows with the market.<br>And it <em>can't go backwards.</em></h2>
+    <div class="compare anim" style="--d:.28s">
+      <div class="side">
+        <p class="sh">401(k) in a bad year</p>
+        <h3>Market<br>drops 25%</h3>
+        <p>Your account drops 25%. Years of savings, gone. You start the year behind.</p>
+      </div>
+      <div class="side good">
+        <p class="sh">Your IUL that same year</p>
+        <h3>You stay <em>at zero.</em></h3>
+        <p>There's a floor. The market tanks and your cash value holds steady. Nothing lost.</p>
+      </div>
+    </div>
+    <p class="note">Illustrative only. IUL floors protect credited cash value from index losses; policy charges still apply.</p>
+    <div class="pageno"><b>12</b> / 18</div>
+  </section>
+
+  <!-- ░░ 13 · TAX-FREE ░░ -->
+  <section data-label="Tax-free" data-dur="8000">
+    <p class="kick">The part most advisors skip over</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h2 class="mid anim" style="--d:0s">When you take money out —<br>the IRS gets <em>nothing.</em></h2>
+    <div class="taxbar anim" style="--d:.3s">
+      <div class="tc"><b class="bad">401(k)</b>Pay taxes when you withdraw it</div>
+      <div class="tc"><b class="bad">IRA</b>Pay taxes now or later</div>
+      <div class="tc good"><b>IUL</b>Tax-free. Keep every dollar.</div>
+    </div>
+    <p class="lede anim" style="--d:.52s; margin-top:32px; font-size:24px;">Over 20 years, that difference can be worth <strong>tens of thousands of dollars.</strong></p>
+    <p class="note">Tax treatment depends on policy structure and compliance. Consult a tax advisor. This is not tax advice.</p>
+    <div class="pageno"><b>13</b> / 18</div>
+  </section>
+
+  <!-- ░░ 14 · YOU QUALIFY ░░ -->
+  <section class="hero" data-label="Power · you qualify" data-dur="6500">
+    <p class="kick">One thing you need to know</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h1 class="anim" style="--d:0s">You don't <em>buy</em> this.<br>You <em>qualify</em> for it.</h1>
+    <p class="after anim" style="--d:.42s">A few honest health questions. That's the gate. And even if something complicates it — <b>there's almost always an option that still works for you.</b></p>
+    <div class="pageno"><b>14</b> / 18</div>
+  </section>
+
+  <!-- ░░ 15 · THE NUMBERS ░░ -->
+  <section data-label="The numbers" data-dur="10000">
+    <p class="kick">Here's what it looks like on paper</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <div class="numwrap">
+      <div class="stack">
+        <h2 class="mid anim" style="--d:0s">Real numbers.<br><em>Your name</em> on them.</h2>
+        <p class="lede anim" style="--d:.2s">Every illustration is built from scratch — around <strong>your</strong> age, health, and budget. Here's a simple example of what it can look like.</p>
+      </div>
+      <div class="figure popin" style="--d:.32s">
+        <div class="fr"><span class="k">Monthly contribution</span><span class="v">$500<span style="font-size:22px; font-weight:600;">/mo</span></span></div>
+        <div class="fr hl"><span class="k">Family protected, day one</span><span class="v">$500K</span></div>
+        <div class="fr"><span class="k">Cash value at year 20</span><span class="v">$190K</span></div>
+        <div class="fr"><span class="k">Tax you pay on that money</span><span class="v sm">$0</span></div>
+        <div class="fr"><span class="k">Living benefits riders</span><span class="v sm">Included</span></div>
+      </div>
+    </div>
+    <p class="note">Example only — not a quote. Actual figures depend on your age, health, carrier and design. Values shown are non-guaranteed.</p>
+    <div class="pageno"><b>15</b> / 18</div>
+  </section>
+
+  <!-- ░░ 16 · HOW I WORK ░░ -->
+  <section data-label="How I work" data-dur="7500">
+    <p class="kick">The process — simple and honest</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h2 class="mid anim" style="--d:0s">Keep it <em>simple.</em><br>You stay in control.</h2>
+    <div class="list" style="max-width:none;">
+      <div class="row anim" style="--d:.18s"><span class="nn">01</span><div class="tt">We talk.<span>Your goals, your family, your budget. No pressure. Just an honest conversation.</span></div></div>
+      <div class="row anim" style="--d:.3s"><span class="nn">02</span><div class="tt">You get an illustration.<span>Real numbers from real carriers. Designed around your life.</span></div></div>
+      <div class="row anim" style="--d:.42s"><span class="nn">03</span><div class="tt">You review it together.<span>Every line explained. No jargon. You decide — on your own terms.</span></div></div>
+    </div>
+    <div class="pageno"><b>16</b> / 18</div>
+  </section>
+
+  <!-- ░░ 17 · NEPQ COMMITMENT ░░ -->
+  <section class="ask" data-label="Question · worth 15 minutes" data-dur="8000">
+    <p class="tag anim" style="--d:0s">So let me ask you one more thing</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h1 class="anim" style="--d:.14s; font-size:112px;">If you could protect your family,<br>build real wealth, and <em>the IRS never touches it</em> —<br>would you want to see your plan?</h1>
+    <div class="pageno"><b>17</b> / 18</div>
+  </section>
+
+  <!-- ░░ 18 · CTA ░░ -->
+  <section class="cta" data-label="Book the call" data-dur="14000">
+    <p class="kick">The next step is yours</p>
+    <p class="brand"><i></i>PAUL GIPSON</p>
+    <h1 class="anim" style="--d:0s">Let's design <em>yours</em><br>together.</h1>
+    <p class="lede anim" style="--d:.22s">One free call. No obligation. Just an honest conversation about your family, your future, and a plan built around <strong>your</strong> life.</p>
+    <a class="btn anim" style="--d:.38s" href="https://www.paulgipson.com/#booking" target="_blank" rel="noopener">Book Your Free Strategy Call <span class="arr">→</span></a>
+    <div class="contact anim" style="--d:.54s">
+      <span><b>PaulGipson.com</b></span><span class="sep"></span><span>Independent &amp; licensed in 10 states</span><span class="sep"></span><span>NPN #21670586</span>
+    </div>
+    <p class="note">Insurance products are subject to underwriting approval and vary by carrier &amp; state. Guarantees rely on the claims-paying ability of the issuing insurer. Informational only — not financial, tax, or legal advice.</p>
+  </section>
+
+</deck-stage>
+
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#FCFBF8"/>
+    <rect x="18" y="46" width="48" height="12" fill="#F2B705"/>
+    <text x="50" y="42" font-family="Archivo,sans-serif" font-size="18" font-weight="900" fill="#0B0B0C" text-anchor="middle">IUL MADE</text>
+    <text x="50" y="72" font-family="Archivo,sans-serif" font-size="18" font-weight="900" fill="#0B0B0C" text-anchor="middle">SIMPLE</text>
+  </svg>
+</template>
+
+<script src="image-slot.js"></script>
+<script src="deck-stage.js"></script>
+<script src="vsl.js"></script>
+</body>
+</html>

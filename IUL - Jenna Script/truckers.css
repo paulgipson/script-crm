@@ -1,0 +1,257 @@
+/* ============================================================
+   BUILT FOR DRIVERS — IUL VSL (Truck Drivers & Owner-Operators)
+   Black text · white background · big words · NEPQ copy
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap');
+
+:root{
+  --bg:     #FCFBF8;   /* near-white, a hair warm so it isn't clinical */
+  --ink:    #0B0B0C;   /* near-black text */
+  --ink-2:  #4A4A48;   /* muted body */
+  --ink-3:  #8C8C88;   /* faint labels */
+  --line:   #0B0B0C;
+  --line-soft:#DAD8D1;
+  --hi:     #F2B705;   /* high-vis road amber — the ONE accent */
+  --hi-soft:rgba(242,183,5,.42);
+
+  --font-display:'Archivo', system-ui, sans-serif;
+  --font-emph:'Newsreader', Georgia, serif;
+  --font-body:'Archivo', system-ui, sans-serif;
+
+  --pad: 108px;
+}
+
+*{ box-sizing:border-box; }
+deck-stage:not(:defined){ visibility:hidden; }
+html,body{ margin:0; background:#000; }
+
+/* ---- Slide canvas ---- */
+deck-stage section{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--bg);
+  padding:var(--pad);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============ Chrome ============ */
+.kick{
+  position:absolute; top:var(--pad); left:var(--pad);
+  font-family:var(--font-display); font-weight:700;
+  font-size:16px; letter-spacing:.26em; text-transform:uppercase; color:var(--ink);
+  display:flex; align-items:center; gap:15px; margin:0; z-index:3;
+}
+.kick::before{ content:""; width:30px; height:3px; background:var(--hi); }
+.brand{
+  position:absolute; top:var(--pad); right:var(--pad);
+  font-family:var(--font-display); font-weight:800; font-size:16px;
+  letter-spacing:.04em; color:var(--ink); z-index:3; margin:0;
+  display:flex; align-items:center; gap:10px;
+}
+.brand i{ width:9px; height:9px; background:var(--hi); display:inline-block; transform:rotate(45deg); }
+.pageno{
+  position:absolute; bottom:var(--pad); right:var(--pad);
+  font-family:var(--font-display); font-weight:600; font-size:15px;
+  letter-spacing:.14em; color:var(--ink-3); z-index:3;
+}
+.pageno b{ color:var(--ink); }
+.note{
+  position:absolute; bottom:var(--pad); left:var(--pad);
+  font-family:var(--font-body); font-size:14px; color:var(--ink-3);
+  letter-spacing:.01em; max-width:62ch; line-height:1.6; z-index:3;
+}
+
+/* ============ Type primitives ============ */
+.label{
+  font-family:var(--font-display); font-weight:700; font-size:18px;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--ink-2);
+  margin:0 0 30px; display:flex; align-items:center; gap:14px;
+}
+.label .tick{ width:34px; height:3px; background:var(--hi); }
+
+h1.big{
+  font-family:var(--font-display); font-weight:900;
+  font-size:128px; line-height:.96; letter-spacing:-.03em;
+  margin:0; color:var(--ink); text-wrap:balance;
+}
+h1.big em, h2.mid em{ font-family:var(--font-emph); font-style:italic; font-weight:500; letter-spacing:-.01em; }
+
+h2.mid{
+  font-family:var(--font-display); font-weight:800;
+  font-size:84px; line-height:1.0; letter-spacing:-.02em; margin:0; color:var(--ink);
+  text-wrap:balance;
+}
+.lede{
+  font-family:var(--font-body); font-size:30px; line-height:1.5; font-weight:400;
+  color:var(--ink-2); max-width:30ch; margin:34px 0 0; text-wrap:pretty;
+}
+.lede strong{ color:var(--ink); font-weight:700; }
+
+/* highlighter marker behind key words */
+.mark{ position:relative; isolation:isolate; white-space:nowrap; }
+.mark::before{
+  content:""; position:absolute; left:-.06em; right:-.06em; top:.16em; bottom:.08em;
+  background:var(--hi-soft); z-index:-1; transform-origin:left center; transform:scaleX(1);
+  border-radius:1px;
+}
+
+/* underline accent */
+.ul{ box-shadow:inset 0 -.08em 0 var(--hi); }
+
+/* ============ Hero (big single statement / power line / question) ============ */
+section.hero{ justify-content:center; align-items:flex-start; }
+.hero h1{
+  font-family:var(--font-display); font-weight:900;
+  font-size:158px; line-height:1.0; letter-spacing:-.035em; margin:0;
+  color:var(--ink); max-width:18ch;
+}
+.hero h1 em{ font-family:var(--font-emph); font-style:italic; font-weight:500; letter-spacing:-.01em; }
+.hero h1 .q{ color:var(--ink-3); }
+.hero .after{
+  margin-top:46px; font-family:var(--font-display); font-weight:700;
+  font-size:22px; letter-spacing:.04em; color:var(--ink-2); max-width:48ch; line-height:1.5;
+}
+.hero .after b{ color:var(--ink); }
+
+/* question hero — centered, with a giant quote tick */
+section.ask{ justify-content:center; align-items:flex-start; }
+.ask .tag{ font-family:var(--font-display); font-weight:700; font-size:18px;
+  letter-spacing:.24em; text-transform:uppercase; color:var(--hi); margin:0 0 28px; }
+.ask h1{
+  font-family:var(--font-display); font-weight:900;
+  font-size:140px; line-height:1.0; letter-spacing:-.03em; margin:0; color:var(--ink);
+  max-width:20ch;
+}
+.ask h1 em{ font-family:var(--font-emph); font-style:italic; font-weight:500; }
+
+/* ============ Cover ============ */
+section.cover{ justify-content:center; }
+.cover .lock{ font-family:var(--font-display); font-weight:800; font-size:18px;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--ink); margin:0 0 40px;
+  display:flex; align-items:center; gap:14px; }
+.cover .lock i{ width:30px; height:3px; background:var(--hi); }
+.cover h1{
+  font-family:var(--font-display); font-weight:900; font-size:140px; line-height:.98;
+  letter-spacing:-.035em; margin:0; color:var(--ink); max-width:15ch;
+}
+.cover h1 em{ font-family:var(--font-emph); font-style:italic; font-weight:500; letter-spacing:-.01em; }
+.cover .sub{ font-family:var(--font-body); font-size:28px; color:var(--ink-2); font-weight:400;
+  margin:38px 0 0; max-width:40ch; line-height:1.45; }
+.cover .by{ margin-top:58px; display:flex; align-items:center; gap:16px;
+  font-family:var(--font-display); font-weight:700; font-size:17px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink); }
+.cover .by .ln{ width:34px; height:2px; background:var(--ink); }
+
+/* ============ Three-up (the three benefits / the truth) ============ */
+.three{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:64px; }
+.three .col{ padding:0 44px; }
+.three .col:first-child{ padding-left:0; }
+.three .col:last-child{ padding-right:0; }
+.three .col + .col{ border-left:2px solid var(--ink); }
+.three .nn{ font-family:var(--font-display); font-weight:900; font-size:30px; color:var(--hi);
+  letter-spacing:-.02em; }
+.three h3{ font-family:var(--font-display); font-weight:800; font-size:40px; line-height:1.02;
+  letter-spacing:-.02em; margin:16px 0 14px; color:var(--ink); }
+.three h3 em{ font-family:var(--font-emph); font-style:italic; font-weight:500; }
+.three p{ font-family:var(--font-body); font-size:21px; line-height:1.5; color:var(--ink-2);
+  margin:0; font-weight:400; }
+
+/* ============ Big numbered list (benefits / recap) ============ */
+.list{ display:flex; flex-direction:column; margin:44px 0 0; max-width:32ch; }
+.list .row{ display:grid; grid-template-columns:auto 1fr; gap:34px; align-items:baseline;
+  padding:30px 0; border-top:2px solid var(--ink); }
+.list .row:last-child{ border-bottom:2px solid var(--ink); }
+.list .nn{ font-family:var(--font-display); font-weight:900; font-size:40px; color:var(--hi);
+  letter-spacing:-.02em; line-height:1; }
+.list .tt{ font-family:var(--font-display); font-weight:800; font-size:42px; line-height:1.05;
+  letter-spacing:-.02em; color:var(--ink); }
+.list .tt em{ font-family:var(--font-emph); font-style:italic; font-weight:500; }
+.list .tt span{ display:block; font-family:var(--font-body); font-weight:400; font-size:22px;
+  color:var(--ink-2); margin-top:8px; letter-spacing:0; }
+
+/* ============ Split (driver photo / plan card) ============ */
+.split{ display:grid; grid-template-columns:1.05fr .95fr; gap:84px; align-items:center; }
+.portrait image-slot{ width:100%; height:600px; display:block; }
+.portrait{ position:relative; }
+.portrait .stamp{ position:absolute; left:-22px; bottom:34px; background:var(--ink); color:var(--bg);
+  font-family:var(--font-display); font-weight:700; font-size:14px; letter-spacing:.1em;
+  padding:16px 22px; }
+.portrait .stamp b{ color:var(--hi); display:block; font-size:12px; letter-spacing:.2em; margin-bottom:5px; }
+
+/* ============ Numbers / illustration ============ */
+.numwrap{ display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.figure{ border:3px solid var(--ink); padding:0; }
+.figure .fr{ display:flex; align-items:center; justify-content:space-between; gap:24px;
+  padding:26px 34px; border-bottom:2px solid var(--ink); }
+.figure .fr:last-child{ border-bottom:0; }
+.figure .fr .k{ font-family:var(--font-display); font-weight:600; font-size:21px; color:var(--ink-2); white-space:nowrap; }
+.figure .fr .v{ font-family:var(--font-display); font-weight:900; font-size:44px; letter-spacing:-.03em;
+  color:var(--ink); white-space:nowrap; }
+.figure .fr.hl{ background:var(--hi); }
+.figure .fr.hl .k{ color:#1A1400; font-weight:700; }
+.figure .fr.hl .v{ color:#1A1400; }
+.figure .fr .v.sm{ font-size:24px; font-weight:700; }
+.cap{ font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-3); margin:18px 0 0; }
+
+/* ============ CTA ============ */
+section.cta{ justify-content:center; }
+.cta h1{ font-family:var(--font-display); font-weight:900; font-size:132px; line-height:.98;
+  letter-spacing:-.035em; margin:0; color:var(--ink); max-width:16ch; }
+.cta h1 em{ font-family:var(--font-emph); font-style:italic; font-weight:500; }
+.cta .lede{ margin-top:30px; }
+.btn{
+  display:inline-flex; align-self:flex-start; align-items:center; gap:18px; margin-top:52px;
+  background:var(--ink); color:var(--bg);
+  font-family:var(--font-display); font-weight:800; font-size:24px; letter-spacing:.01em;
+  padding:28px 46px; text-decoration:none;
+  box-shadow:10px 10px 0 var(--hi);
+}
+.btn .arr{ font-size:26px; }
+.contact{ margin-top:46px; display:flex; gap:40px; align-items:center; flex-wrap:wrap;
+  font-family:var(--font-display); font-weight:600; font-size:18px; color:var(--ink); }
+.contact .sep{ width:6px; height:6px; background:var(--hi); transform:rotate(45deg); }
+.contact b{ color:var(--ink); }
+
+/* ============ Entrance — resting state VISIBLE (capture/print/PPTX safe) ============ */
+@keyframes rise{ from{ opacity:0; transform:translateY(30px); } to{ opacity:1; transform:none; } }
+@keyframes fadein{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes swipe{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes pop{ from{ opacity:0; transform:scale(.9); } to{ opacity:1; transform:scale(1); } }
+
+@media (prefers-reduced-motion:no-preference){
+  section[data-anim-in] .anim{ animation:rise .8s cubic-bezier(.2,.7,.2,1) var(--d,0s) both; }
+  section[data-anim-in] .fadein{ animation:fadein .9s ease var(--d,0s) both; }
+  section[data-anim-in] .mark::before{ animation:swipe .55s cubic-bezier(.3,.7,.2,1) var(--ds,.45s) both; }
+  section[data-anim-in] .popin{ animation:pop .6s cubic-bezier(.2,.8,.2,1) var(--d,0s) both; }
+}
+
+/* ============ Transport (matches white theme) ============ */
+#vsl-progress{
+  position:fixed; top:0; left:0; height:4px; width:0%;
+  background:var(--hi); z-index:50; transition:width .08s linear;
+}
+#vsl-bar{
+  position:fixed; left:24px; bottom:22px; z-index:50;
+  display:flex; align-items:center; gap:12px;
+  background:var(--ink); border-radius:100px; padding:8px 16px 8px 9px;
+  font-family:var(--font-display); color:var(--bg); user-select:none;
+}
+#vsl-bar button{
+  width:38px; height:38px; border-radius:50%; border:0;
+  background:var(--hi); color:#1A1400; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; padding:0;
+  transition:transform .12s, filter .2s;
+}
+#vsl-bar button:hover{ filter:brightness(1.08); }
+#vsl-bar button:active{ transform:scale(.94); }
+#vsl-bar #vsl-restart{ background:transparent; color:var(--bg); border:1.5px solid rgba(255,255,255,.35); }
+#vsl-bar button svg{ width:15px; height:15px; fill:currentColor; }
+#vsl-bar .lbl{ font-size:13px; font-weight:600; letter-spacing:.12em; color:rgba(255,255,255,.6); padding-right:8px; }
+#vsl-bar .lbl b{ color:#fff; }
+@media print{ #vsl-bar,#vsl-progress{ display:none !important; } }
